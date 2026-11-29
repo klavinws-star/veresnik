@@ -5,8 +5,8 @@ const path = require('node:path');
 const os = require('node:os');
 const { spawn } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
-const port = Number(process.env.TEST_PORT || 4191);
-const base = 'http://127.0.0.1:' + port + '/';
+const port = Number(process.env.TEST_PORT ?? 0);
+let base;
 let server, browser, output;
 (async () => {
   output = process.argv.includes('--screenshots')
@@ -18,11 +18,13 @@ let server, browser, output;
     env: { ...process.env, PORT: String(port) },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
-  await new Promise((resolve, reject) => {
+  base = await new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error('Preview startup timeout')), 12000);
-    server.stdout.once('data', () => {
+    server.stdout.once('data', (data) => {
       clearTimeout(timer);
-      resolve();
+      const url = String(data).match(/http:\/\/127\.0\.0\.1:\d+/);
+      if (url) resolve(url[0] + '/');
+      else reject(new Error('Unexpected preview address'));
     });
     server.once('error', (e) => {
       clearTimeout(timer);
