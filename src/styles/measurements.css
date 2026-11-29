@@ -1,0 +1,301 @@
+.product-measures {
+  margin: 20px 0;
+  padding: 16px 18px;
+  border-left: 2px solid #b49461;
+  background: linear-gradient(100deg, #273d2c99, #1a302344);
+}
+.product-measures h3,
+.measure-editor h3 {
+  margin: 0;
+  font:
+    500 26px/1.15 "Cormorant Garamond",
+    Georgia,
+    serif;
+  color: #f1e4ca;
+}
+.product-info .product-measures p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #cdd3bc;
+}
+.product-measures dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  margin: 7px 0 0;
+}
+.product-measures dt,
+.product-measures dd {
+  margin: 0;
+  padding-top: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #c7b68e24;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.product-measures dt {
+  color: #c4cbb7;
+  padding-right: 12px;
+}
+.product-measures dd {
+  color: #f0d5a8;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.card-measure {
+  display: block;
+  color: #c2cbb5;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: -3px 0 12px;
+  overflow-wrap: anywhere;
+}
+.measure-editor {
+  margin: 20px 0 24px;
+  padding: clamp(15px, 2vw, 24px);
+  border: 1px solid #9c98604d;
+  border-radius: 8px;
+  background: linear-gradient(125deg, #203d2c, #142a20);
+}
+.measure-kicker,
+.measure-preview > small {
+  color: #d6b783;
+  font-size: 10px;
+  letter-spacing: 0.11em;
+}
+.measure-editor header {
+  margin-bottom: 10px;
+}
+.measure-editor header h3 {
+  margin-top: 6px;
+  font-size: 30px;
+}
+.measure-editor p {
+  color: #c6cfba;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.measure-rows {
+  display: grid;
+  gap: 10px;
+}
+.measure-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 9px 12px;
+  padding: 14px 0;
+  border-top: 1px solid #baa87545;
+}
+.measure-row label {
+  display: grid;
+  min-width: 0;
+}
+.measure-row .measure-remove {
+  justify-self: end;
+  grid-column: 1/-1;
+  background: transparent;
+  border: 0;
+  color: #d4b99a;
+  padding: 4px 8px;
+  min-height: 36px;
+  font-size: 12px;
+}
+.measure-actions,
+.owner-more > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.measure-actions button,
+.owner-more summary,
+.editor-fold > summary {
+  color: #e4d7ba;
+  border: 1px solid #b5a47666;
+  border-radius: 5px;
+  background: #122a1e;
+  padding: 11px 14px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.measure-help {
+  margin: 12px 0;
+}
+.measure-help summary {
+  color: #dac397;
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: 12px;
+}
+.measure-preview {
+  padding: 12px 15px;
+  border-left: 2px solid #ba9860;
+  background: #0d2117;
+  overflow-wrap: anywhere;
+}
+.measure-preview > div {
+  margin-top: 5px;
+  font-size: 13px;
+  color: #e7ddc8;
+  line-height: 1.65;
+}
+.workshop-editor .measure-filter {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  min-height: 44px;
+}
+.workshop-editor .measure-filter input {
+  width: 19px;
+  height: 19px;
+  accent-color: #cfb17b;
+}
+.owner-more > div {
+  padding: 12px 0;
+}
+.editor-fold {
+  margin-bottom: 16px;
+}
+.editor-fold[open] > summary {
+  margin-bottom: 14px;
+}
+.editor-secondary-actions {
+  margin: 0;
+}
+.editor-secondary-actions > button {
+  margin: 6px 6px 6px 0;
+}
+.editor-list-empty {
+  padding: 12px;
+  color: #d0d6c4;
+  font-size: 13px;
+}
+.editor-current-size {
+  color: #d2b280;
+}
+@media (max-width: 700px) {
+  .measure-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .measure-actions button {
+    flex: 1 1 125px;
+  }
+  .measure-editor {
+    margin-inline: 0;
+  }
+  .measure-editor input,
+  .measure-editor select {
+    min-width: 0;
+  }
+  .workshop-editor .editor-save {
+    align-items: center;
+  }
+  .editor-secondary-actions {
+    width: 100%;
+  }
+  .owner-more[open] {
+    grid-column: 1/-1;
+  }
+}
+
+#workshopEditor .editor-form-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  justify-content: start;
+  gap: 6px 18px;
+  padding: 16px;
+  margin-bottom: 18px;
+  background: linear-gradient(125deg, #273f2e, #142a1e);
+  border: 1px solid #af99684d;
+  border-radius: 8px;
+}
+#editorCover {
+  width: clamp(104px, 12vw, 158px);
+  height: 135px;
+  object-fit: contain;
+  grid-row: span 2;
+}
+#editorFormTitle {
+  font-size: clamp(23px, 3vw, 32px);
+  margin: 0;
+}
+#editorVisibility:empty {
+  display: none;
+}
+#workshopEditor .editor-list button {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+#workshopEditor .editor-list img {
+  width: 70px;
+  height: 76px;
+  object-fit: contain;
+}
+#workshopEditor .editor-list button[aria-pressed="true"] {
+  border-color: #dbbc83;
+  background: #294433;
+}
+.measure-fields {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.measure-choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 78px;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.measure-numbers {
+  display: flex;
+  gap: 6px;
+  align-items: end;
+}
+.measure-numbers label {
+  flex: 1;
+  min-width: 0;
+}
+.measure-numbers span {
+  padding-bottom: 12px;
+  color: #d6ba88;
+}
+.measure-row > label:first-child {
+  grid-column: 1/-1;
+}
+.measure-row:only-child > label:first-child:not(:focus-within):has(input:placeholder-shown) {
+  order: 1;
+}
+.measure-row:only-child .measure-remove {
+  order: 2;
+}
+@media (max-width: 800px) {
+  #workshopEditor .editor-list {
+    grid-template-columns: 1fr;
+  }
+  #editorCover {
+    height: 108px;
+  }
+  #workshopEditor .measure-numbers label {
+    font-size: 11px;
+  }
+}
+
+.editor-fold > .measure-editor {
+  border: 0;
+  background: transparent;
+  margin: 0;
+  padding: 4px 0;
+}
+.card-copy .card-measure {
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+  color: #c5c7b2;
+  margin: 0 0 10px;
+  font-variant-numeric: tabular-nums;
+}

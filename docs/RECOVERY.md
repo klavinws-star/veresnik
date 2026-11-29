@@ -7,3 +7,7 @@ The publicly readable catalog API returned 35 records, including two marked hidd
 The local preview exposes only GET and HEAD and serves the visible catalog snapshot. It does not simulate cloud writes or represent a production-ready administration backend. The live site remains independent of this repository.
 
 Artwork, workshop photography and video are included as published website media. No general open-source or media reuse license is asserted.
+
+## Repository refactoring
+
+The second repository revision moves the original styles and scripts into src/styles and src/js, formats the source without changing the cascade or script order, and moves public API snapshots to data/. The Netlify-injected hosting comment was removed and a duplicate HTML ID was corrected. Chrome screenshots before and after the refactoring were identical for all 14 captured views. No fake development history or original server implementation was reconstructed.

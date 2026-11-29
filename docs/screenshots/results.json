@@ -1,0 +1,36 @@
+{
+  "errors": [],
+  "failed": [],
+  "checks": {
+    "desktopWidth": [
+      1440,
+      1440
+    ],
+    "desktopPassed": true,
+    "mobileWidth": [
+      390,
+      390
+    ],
+    "mobilePassed": true,
+    "tabletWidth": [
+      768,
+      768
+    ]
+  },
+  "screens": [
+    "desktop-home",
+    "desktop-story",
+    "desktop-catalog",
+    "desktop-product",
+    "desktop-selection",
+    "desktop-comparison",
+    "desktop-workshop",
+    "mobile-home",
+    "mobile-menu",
+    "mobile-catalog",
+    "mobile-product",
+    "mobile-selection",
+    "mobile-comparison",
+    "tablet-home"
+  ]
+}

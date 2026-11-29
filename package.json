@@ -5,9 +5,14 @@
   "description": "Responsive product showcase for a juniper wood workshop",
   "scripts": {
     "start": "node scripts/preview.cjs",
-    "test": "node scripts/check.cjs"
+    "test": "node scripts/check.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "screenshots": "node tests/browser.cjs --screenshots"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
   }
 }

@@ -1,0 +1,1330 @@
+/* Final audit, 24 October: extend the established forest / wood design. */
+:root {
+  --muted: #c0c8b7;
+  --line: #c4ac7650;
+}
+html {
+  scroll-padding-top: 24px;
+}
+button,
+input,
+textarea,
+summary {
+  touch-action: manipulation;
+}
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #dfba80;
+  outline-offset: 3px;
+}
+img {
+  max-width: 100%;
+}
+.fine {
+  color: #b8c3af !important;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.piece .arrow {
+  display: none;
+}
+.piece-panel:before {
+  inset: 1px 1px 1px 0;
+  box-shadow: -7px 0 25px #b17a2726;
+}
+.piece:hover {
+}
+.sprig-front {
+  opacity: 0.35;
+}
+.piece img {
+  filter: drop-shadow(5px 9px 5px #0007);
+}
+.forest-edition {
+  background: radial-gradient(ellipse at 75% 60%, #51523325, transparent 60%), #11271b;
+  border-block: 1px solid #c4ac7628;
+  padding-block: 90px;
+}
+.edition-heading {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 10px 60px;
+  align-items: end;
+  margin-bottom: 46px;
+}
+.edition-heading .eyebrow {
+  grid-column: 1/-1;
+}
+.edition-heading h2 {
+  font-size: clamp(40px, 4vw, 64px);
+  line-height: 1.04;
+  margin: 0;
+}
+.edition-heading > p:last-child {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--muted);
+  max-width: 360px;
+  margin: 0 0 5px;
+}
+.edition-grid {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.editorial-image {
+  border: 0;
+  padding: 0;
+  background: none;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+.editorial-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: filter 0.3s;
+}
+.editorial-image:hover img {
+  filter: brightness(1.05);
+}
+.edition-bear {
+  padding-top: 0;
+}
+.edition-tree {
+  padding-top: 0;
+}
+.edition-tree .editorial-image {
+  width: 78%;
+  margin-left: auto;
+}
+.edition-tree .editorial-image img {
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+.edition-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+  margin-top: 19px;
+}
+.edition-caption h3 {
+  font: 500 38px/1.1 "Cormorant Garamond";
+  margin: 7px 0 0;
+}
+.edition-caption small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+.edition-caption .text-link {
+  font-size: 12px;
+  min-height: 44px;
+  margin: 0;
+}
+.edition-quote {
+  font: 29px/1.22 "Cormorant Garamond";
+  margin: 0 0 28px !important;
+  color: #dcc8a4 !important;
+}
+.edition-quote em {
+  color: var(--gold);
+}
+/* Category gateways share a baseline and an intentional photographic proportion. */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.category:nth-child(n) {
+  padding: 0;
+  margin: 0;
+  transform: none;
+  display: block;
+  align-self: start;
+}
+.category > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: none;
+}
+.category > span {
+  position: static;
+  display: block;
+  background: none;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+}
+.category strong {
+  font-size: 38px;
+  line-height: 1.05;
+}
+.category small {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+.category b {
+  display: none;
+}
+.category-branch {
+  display: none;
+}
+.category:hover img {
+  transform: none;
+  filter: brightness(1.05);
+}
+/* Photographs retain their proportions; controls sit below, never on the work. */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-count: unset;
+  gap: 36px 26px;
+  align-items: start;
+}
+.product-card {
+  margin: 0;
+  width: 100%;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  break-inside: auto;
+  box-shadow: none;
+}
+.catalog-gallery {
+  min-width: 0;
+  position: relative;
+}
+.catalog-rail {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  align-items: start;
+  background: #15271c;
+  aspect-ratio: 3/4;
+}
+.catalog-rail::-webkit-scrollbar {
+  display: none;
+}
+.catalog-rail[style] {
+  aspect-ratio: auto;
+}
+.catalog-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  background: none;
+  padding: 0;
+  border: 0;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.catalog-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+.catalog-slide:focus-visible {
+  outline-offset: -5px;
+}
+.catalog-gallery-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  height: 46px;
+}
+.catalog-gallery-controls > button {
+  border: 0;
+  background: none;
+  color: #ddc394;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+}
+.gallery-dots {
+  display: flex;
+  gap: 5px;
+  margin-right: auto;
+}
+.gallery-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #81907966;
+}
+.gallery-dots i.active {
+  background: #e5bf81;
+}
+.gallery-index {
+  font-size: 10px;
+  color: #bdc7b2;
+}
+.card-copy {
+  padding: 20px 0 0;
+  background: none;
+}
+.card-kind {
+  display: block;
+  color: #c8b58d;
+  font-size: 9px;
+  letter-spacing: 1.7px;
+  margin-bottom: 8px;
+}
+.card-title {
+  font: 500 30px/1.12 "Cormorant Garamond";
+  min-height: 0;
+  margin: 0 0 20px;
+  text-align: left;
+}
+.card-title:hover {
+  color: var(--gold);
+}
+.card-bottom {
+  padding: 14px 0 0;
+  margin: 0;
+  border-top: 1px solid #c4ac7635;
+  align-items: center;
+}
+.card-price {
+  font-size: 16px;
+}
+.card-price small {
+  font-size: 10px;
+  color: #b3beaa;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+.card-add {
+  min-width: 46px;
+  min-height: 46px;
+  border-radius: 50%;
+  border: 1px solid #b6a77b99;
+  background: #142b1e;
+  font-size: 24px;
+}
+.card-add[aria-pressed="true"] {
+  background: #c5a171;
+  color: #102718;
+}
+.card-idea .card-add {
+  font-size: 11px;
+  border-radius: 4px;
+  padding: 10px;
+}
+.catalog-tools {
+  gap: 20px;
+}
+.filters button {
+  min-height: 46px;
+  padding: 12px 17px;
+}
+.search {
+  min-height: 46px;
+}
+.search input {
+  font-size: 14px;
+}
+.catalog-meta {
+  font-size: 11px;
+}
+.show-more {
+  margin-top: 45px;
+}
+.product-related {
+  padding-block: 20px;
+  border-block: 1px solid var(--line);
+  margin: 25px 0;
+}
+.product-related h3 {
+  font: 30px "Cormorant Garamond";
+  margin: 0;
+}
+.product-related p {
+  font-size: 12px;
+}
+.product-related > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.product-related > div button {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  min-height: 44px;
+  border-radius: 4px;
+  background: #173022;
+  text-align: left;
+  font-size: 12px;
+}
+.product-related .text-link {
+  font-size: 12px;
+  margin: 17px 0 0;
+  min-height: 44px;
+}
+.photo-caption {
+  margin: 6px 20px 15px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #c6cfb9;
+}
+.photo-caption:empty {
+  display: none;
+}
+.photo-wrap {
+  background: none;
+}
+.photo-wrap img {
+  max-height: 70vh;
+  width: 100%;
+  object-fit: contain;
+}
+.thumbnails button {
+  min-width: 48px;
+  min-height: 48px;
+}
+.photo-controls button {
+  width: 44px;
+  height: 44px;
+}
+.product-info h2 {
+  overflow-wrap: anywhere;
+}
+.product-info .price-note {
+  font-size: 12px;
+  color: #bbc7b3;
+}
+.product-info .primary {
+  width: 100%;
+  min-height: 50px;
+}
+/* Documentary material photography; production story follows the verified sequence. */
+.material-documentary {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.material-documentary figure {
+  margin: 0;
+  min-width: 0;
+}
+.material-documentary img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+}
+.material-documentary figure:last-child {
+  padding-top: 60px;
+}
+.material-documentary figure:last-child img {
+  aspect-ratio: 1;
+  object-position: 50% 50%;
+}
+.material-documentary figcaption {
+  font: 30px/1.1 "Cormorant Garamond";
+  padding-top: 18px;
+}
+.material-documentary figcaption span {
+  display: block;
+  font: 9px/1.5 "Manrope";
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.material-documentary figcaption small {
+  display: block;
+  font: 10px/1.6 "Manrope";
+  margin-top: 12px;
+  color: #aebba5;
+}
+.making-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  margin: 70px 0 40px;
+  align-items: center;
+}
+.making-intro h3 {
+  font: 44px/1.05 "Cormorant Garamond";
+  margin: 0;
+}
+.making-intro h3 em {
+  color: var(--gold);
+}
+.making-intro p {
+  font-size: 14px;
+  color: #c9d1be;
+  line-height: 1.9;
+}
+.making-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.making-steps li {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+.making-steps span {
+  font-size: 11px;
+  color: var(--gold);
+}
+.making-steps h4 {
+  font: 29px/1.05 "Cormorant Garamond";
+  margin: 18px 0 12px;
+}
+.making-steps p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #c0c9b5;
+}
+.material-note {
+  font-size: 11px;
+  max-width: 800px;
+  color: #adbaa3;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+.bath-editorial figure > img {
+  border-radius: 2px;
+}
+.bath-editorial figcaption {
+  font-size: 10px;
+  letter-spacing: 1.1px;
+  flex-wrap: wrap;
+}
+.bath-editorial figcaption button {
+  font-size: 12px;
+  width: auto;
+  padding: 7px 12px;
+  min-height: 44px;
+  border-radius: 3px;
+}
+.bath-new-twig {
+  opacity: 0.4;
+}
+.paper-note {
+  top: 38%;
+  left: 30%;
+  width: 48%;
+  text-align: center;
+  transform: perspective(700px) rotateX(20deg) rotateZ(-9deg) skewX(7deg);
+  transform-origin: 50% 50%;
+  font: italic clamp(35px, 4vw, 58px)/0.98 "Cormorant Garamond";
+  color: #655036;
+  text-shadow: none;
+  mix-blend-mode: multiply;
+}
+.paper-note > span {
+  font-size: 18px;
+  white-space: normal;
+  line-height: 1.25;
+  margin-top: 17px;
+}
+.atelier-art > img {
+  filter: none;
+}
+.atelier-caption > span:last-child {
+  font-size: 9px;
+}
+.idea-form textarea,
+.idea-form input {
+  font-size: 16px;
+}
+.idea-form label {
+  font-size: 13px;
+}
+.idea-form .fine {
+  font-size: 11px !important;
+}
+.footer-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.footer-lockup .stamp {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+}
+.footer-lockup .brand-word {
+  font-size: 30px;
+}
+.footer-lockup .brand-small {
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+.footer nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.quantity button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.bag-row .remove-item {
+  width: 44px;
+  height: 44px;
+  font-size: 25px;
+  background: #10251ee8;
+}
+.bag-row h3 {
+  padding-right: 10px;
+}
+.bag-row .item-price {
+  line-height: 1.7;
+}
+.bag-row {
+  border-radius: 3px;
+}
+.bag-scroll textarea {
+  font-size: 16px;
+}
+.bag-toolbar button,
+.bag-undo button {
+  min-height: 44px;
+}
+.bag-foot .primary {
+  min-height: 50px;
+}
+.toast {
+  pointer-events: none;
+}
+.preview-card {
+  border-radius: 3px;
+}
+.preview-card img {
+  border-radius: 0;
+}
+.preview-add {
+  min-height: 44px;
+}
+.messengers a {
+  min-height: 48px;
+}
+@media (min-width: 1700px) {
+  .wrap {
+    width: min(1440px, calc(100% - 160px));
+  }
+  .edition-heading h2 {
+    font-size: 70px;
+  }
+  .card-title {
+    font-size: 34px;
+  }
+}
+@media (max-width: 1000px) {
+  .edition-grid {
+    gap: 28px;
+  }
+  .edition-heading {
+    gap: 20px;
+    grid-template-columns: 1.5fr 1fr;
+  }
+  .edition-heading h2 {
+    font-size: 46px;
+  }
+  .edition-quote {
+    font-size: 24px;
+  }
+  .edition-caption {
+    display: block;
+  }
+  .edition-caption .text-link {
+    margin-top: 7px;
+  }
+  .category-grid {
+    gap: 20px;
+  }
+  .category strong {
+    font-size: 31px;
+  }
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 22px;
+  }
+  .making-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .material-documentary {
+    gap: 22px;
+  }
+  .making-intro {
+    gap: 30px;
+  }
+  .making-intro h3 {
+    font-size: 37px;
+  }
+  .paper-note {
+    font-size: 45px;
+    left: 24%;
+    width: 55%;
+  }
+  .footer-lockup .brand-word {
+    font-size: 26px;
+  }
+}
+@media (max-width: 600px) {
+  .wrap {
+    width: calc(100% - 36px);
+  }
+  .section {
+    padding-block: 60px;
+  }
+  .eyebrow {
+    line-height: 1.8;
+    letter-spacing: 2px;
+  }
+  .forest-edition {
+    padding-block: 55px;
+  }
+  .edition-heading {
+    display: block;
+    margin-bottom: 28px;
+  }
+  .edition-heading h2 {
+    font-size: 39px;
+    line-height: 1.08;
+  }
+  .edition-heading > p:last-child {
+    margin-top: 22px;
+    font-size: 13px;
+  }
+  .edition-grid {
+    display: block;
+  }
+  .edition-caption {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+  .edition-caption h3 {
+    font-size: 31px;
+  }
+  .edition-caption small {
+    font-size: 8px;
+  }
+  .edition-caption .text-link {
+    font-size: 11px;
+  }
+  .edition-tree {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 18px;
+    margin-top: 35px;
+    align-items: center;
+    padding-top: 25px;
+    border-top: 1px solid var(--line);
+  }
+  .edition-tree .editorial-image {
+    width: 100%;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .edition-quote {
+    font-size: 25px;
+    margin: 0 !important;
+  }
+  .edition-tree .edition-caption {
+    grid-column: 1/-1;
+    display: flex;
+  }
+  .category-grid {
+    display: block;
+  }
+  .category:nth-child(n) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: center;
+    margin: 0 0 25px;
+    direction: ltr;
+  }
+  .category > img {
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+  .category > span {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .category strong {
+    font-size: 29px;
+    line-height: 1.08;
+  }
+  .category small {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+  }
+  .category b {
+    display: none;
+  }
+  .category:nth-child(2) > img {
+    order: 0;
+  }
+  .category:nth-child(2) > span {
+    order: 0;
+  }
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 14px;
+  }
+  .card-copy {
+    padding-top: 14px;
+  }
+  .card-kind {
+    font-size: 8px;
+    letter-spacing: 0.7px;
+  }
+  .card-title {
+    font-size: 24px;
+    line-height: 1.06;
+    margin-bottom: 14px;
+  }
+  .card-bottom {
+    padding-top: 12px;
+    gap: 5px;
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .card-price {
+    font-size: 13px;
+    flex: 1;
+  }
+  .card-price small {
+    font-size: 9px;
+    max-width: 105px;
+  }
+  .card-add {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    font-size: 23px;
+    flex-shrink: 0;
+  }
+  .catalog-gallery-controls {
+    gap: 3px;
+    height: 44px;
+  }
+  .catalog-gallery-controls > button {
+    width: 34px;
+    min-width: 34px;
+  }
+  .gallery-dots {
+    gap: 3px;
+  }
+  .gallery-dots i {
+    width: 4px;
+    height: 4px;
+  }
+  .gallery-index {
+    font-size: 9px;
+  }
+  .catalog-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .search {
+    order: -1;
+    width: 100%;
+  }
+  .search input {
+    font-size: 16px;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 5px;
+  }
+  .filters button {
+    padding: 8px 13px;
+    min-height: 44px;
+    font-size: 11px;
+  }
+  .catalog-meta {
+    font-size: 10px;
+    align-items: start;
+    gap: 18px;
+  }
+  .catalog-meta > span:last-child {
+    text-align: right;
+    max-width: 95px;
+  }
+  .section-heading h2 {
+    font-size: 44px;
+  }
+  .section-heading > p {
+    font-size: 13px;
+  }
+  .material-intro {
+    margin-bottom: 30px;
+    text-align: left;
+  }
+  .material-intro h2 {
+    font-size: 40px;
+    line-height: 1.08;
+  }
+  .material-documentary {
+    display: block;
+  }
+  .material-documentary figure:last-child {
+    padding-top: 32px;
+    width: 86%;
+    margin-left: auto;
+  }
+  .material-documentary figure:last-child img {
+    aspect-ratio: 4/3;
+  }
+  .material-documentary figcaption {
+    font-size: 28px;
+  }
+  .material-documentary figcaption small {
+    font-size: 10px;
+  }
+  .making-intro {
+    display: block;
+    margin: 40px 0 24px;
+  }
+  .making-intro h3 {
+    font-size: 37px;
+  }
+  .making-intro p {
+    font-size: 13px;
+    margin-top: 22px;
+  }
+  .making-steps {
+    display: block;
+  }
+  .making-steps li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 8px 14px;
+    padding-block: 20px;
+  }
+  .making-steps span {
+    grid-row: 1/3;
+    padding-top: 5px;
+  }
+  .making-steps h4 {
+    margin: 0;
+    font-size: 28px;
+  }
+  .making-steps p {
+    grid-column: 2;
+    margin: 0;
+    font-size: 13px;
+  }
+  .material-note {
+    font-size: 11px;
+  }
+  .bath-editorial figcaption {
+    font-size: 9px;
+  }
+  .bath-editorial figcaption button {
+    min-height: 44px;
+    font-size: 11px;
+  }
+  .atelier-art {
+    aspect-ratio: 1.25;
+    min-height: 0;
+  }
+  .atelier-art > img {
+    min-height: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  .paper-note {
+    font-size: 40px;
+    top: 34%;
+    left: 27%;
+    width: 48%;
+    transform: perspective(500px) rotateX(20deg) rotateZ(-9deg) skewX(7deg);
+  }
+  .paper-note > span {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  .atelier-caption {
+    padding: 14px;
+  }
+  .atelier-caption > span:last-child {
+    font-size: 7px;
+    line-height: 1.6;
+    letter-spacing: 1.1px;
+  }
+  .idea-form {
+    padding: 28px 22px;
+  }
+  .idea-form label {
+    font-size: 13px;
+  }
+  .idea-form .primary {
+    font-size: 12px;
+    min-height: 50px;
+  }
+  .product-info {
+    padding: 25px 20px;
+  }
+  .product-info h2 {
+    font-size: 36px;
+  }
+  .product-info p {
+    font-size: 14px;
+  }
+  .product-info .primary {
+    position: static;
+  }
+  .photo-wrap img {
+    height: auto;
+    max-height: 60svh;
+  }
+  .product-related > div {
+    flex-direction: column;
+  }
+  .product-related > div button {
+    font-size: 13px;
+    min-height: 46px;
+  }
+  .photo-caption {
+    font-size: 12px;
+  }
+  .thumbnails button {
+    width: 48px;
+    height: 60px;
+  }
+  .footer-lockup {
+    gap: 12px;
+  }
+  .footer-lockup .stamp {
+    width: 58px;
+    height: 58px;
+  }
+  .footer-lockup .brand-word {
+    font-size: 28px;
+  }
+  .footer-lockup .brand-small {
+    font-size: 8px;
+  }
+  .footer {
+    padding-top: 35px;
+    padding-bottom: 105px;
+  }
+  .footer-motto {
+    font-size: 26px;
+  }
+  .footer-bottom {
+    gap: 16px;
+    font-size: 10px;
+  }
+  .bag-head .dialog-close {
+    width: 44px;
+    height: 44px;
+  }
+  .bag-row {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+  .bag-row > div {
+    padding: 17px 38px 15px 13px;
+  }
+  .bag-row h3 {
+    font-size: 25px;
+    padding: 0;
+  }
+  .bag-row .quantity {
+    gap: 0;
+    width: 132px;
+    max-width: none;
+  }
+  .quantity span {
+    min-width: 28px;
+    text-align: center;
+  }
+  .quantity button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .bag-row .item-price {
+    font-size: 11px;
+  }
+  .bag-foot .secondary {
+    min-width: 44px;
+    min-height: 50px;
+  }
+  .bag-foot .primary {
+    font-size: 12px;
+  }
+  .send-content {
+    padding: 55px 22px 28px;
+  }
+  .send-content > p {
+    font-size: 13px;
+  }
+  .mobile-dock {
+    bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+  .mobile-dock > a,
+  .mobile-dock > button {
+    min-width: 70px;
+    padding-inline: 8px;
+  }
+  .mobile-nav a {
+    min-height: 48px;
+  }
+  .copy .description {
+    font-size: 12px;
+  }
+  .copy .lead {
+    font-size: 21px;
+  }
+  .hero .copy h1 span {
+    white-space: normal;
+  }
+}
+@media (max-width: 350px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+  .header {
+    gap: 5px;
+  }
+  .brand {
+    gap: 5px;
+  }
+  .header .brand-word {
+    font-size: 23px;
+    letter-spacing: 0.8px;
+  }
+  .header .stamp {
+    width: 40px;
+    height: 40px;
+  }
+  .header .brand-small {
+    font-size: 5px;
+    letter-spacing: 1px;
+  }
+  .menu-button {
+    width: 44px;
+    min-width: 44px;
+  }
+  .product-grid {
+    gap: 25px 12px;
+  }
+  .card-title {
+    font-size: 22px;
+  }
+  .card-bottom {
+    display: block;
+  }
+  .card-add {
+    margin-top: 10px;
+  }
+  .gallery-dots {
+    display: none;
+  }
+  .gallery-index {
+    margin: auto;
+  }
+  .category strong {
+    font-size: 26px;
+  }
+  .category:nth-child(n) {
+    gap: 17px;
+  }
+  .edition-heading h2 {
+    font-size: 35px;
+  }
+  .edition-quote {
+    font-size: 23px;
+  }
+  .edition-caption {
+    display: block;
+  }
+  .paper-note {
+    font-size: 34px;
+  }
+  .paper-note > span {
+    font-size: 12px;
+  }
+  .idea-form {
+    padding: 25px 18px;
+  }
+  .bag-scroll {
+    padding-inline: 14px;
+  }
+  .bag-row {
+    grid-template-columns: 75px minmax(0, 1fr);
+  }
+  .bag-row h3 {
+    font-size: 23px;
+  }
+  .bag-row > div {
+    padding-left: 10px;
+    padding-right: 30px;
+  }
+  .bag-row .quantity {
+    width: 122px;
+  }
+  .bag-row .remove-item {
+    right: 1px;
+    top: 1px;
+  }
+  .bag-foot {
+    padding-inline: 14px;
+  }
+  .footer-lockup .brand-word {
+    font-size: 25px;
+  }
+  .footer-lockup .stamp {
+    width: 52px;
+    height: 52px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-image img {
+    transition: none;
+  }
+  .catalog-rail {
+    scroll-behavior: auto;
+  }
+}
+.forest-edition .edition-quote {
+  line-height: 1.25;
+}
+.category:nth-child(3) > img {
+  object-position: 50% 47%;
+}
+.bath-editorial figcaption button {
+  font-family: "Manrope", sans-serif;
+}
+.card-idea .card-add {
+  width: auto;
+}
+
+@media (max-width: 600px) {
+  .catalog-gallery-controls button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .gallery-dots {
+    display: none;
+  }
+  .catalog-gallery-controls {
+    gap: 2px;
+  }
+}
+
+/* Material story: a landscape and a close look at the actual growth rings. */
+.material-documentary {
+  grid-template-columns: 1.6fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+.material-photo-window {
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  background: #172c1c;
+}
+.material-documentary .material-photo-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: auto;
+}
+.material-documentary .material-grove img {
+  transform: scale(1.26);
+  transform-origin: 50% 80%;
+}
+.material-documentary .material-grain {
+  padding-top: 0;
+}
+.material-grain .material-photo-window {
+  aspect-ratio: 1;
+}
+.material-documentary .material-grain img {
+  transform: scale(1.8);
+  transform-origin: 52% 55%;
+}
+.material-documentary figcaption {
+  font-size: 28px;
+}
+.material-documentary figcaption small {
+  font-size: 10px;
+  line-height: 1.7;
+}
+@media (max-width: 700px) {
+  .material-documentary {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .material-documentary .material-grain {
+    width: 80%;
+    margin-left: auto;
+    padding-top: 0;
+  }
+  .material-documentary figcaption {
+    font-size: 26px;
+  }
+  .material-photo-window {
+    aspect-ratio: 1.2;
+  }
+  .material-grain .material-photo-window {
+    aspect-ratio: 1.3;
+  }
+}
+@media (max-width: 540px) {
+  .hero .copy h1 {
+    font-size: clamp(32px, 8.8vw, 43px);
+    line-height: 1.04;
+  }
+  .hero .copy h1 span {
+    white-space: nowrap;
+  }
+  .hero .copy {
+    padding-top: 28px;
+  }
+  .copy .lead {
+    font-size: 20px;
+  }
+  .hero .actions {
+    margin-top: 24px;
+  }
+  .showcase {
+    margin-top: 28px;
+  }
+}
