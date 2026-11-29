@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.netlify/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.zip
+*.bak
+coverage/

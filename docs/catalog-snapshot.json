@@ -1,0 +1,1055 @@
+{
+  "version": 1,
+  "revision": "4fff9bc7-2bc4-4156-8744-8cd8ba16b6dd",
+  "updatedAt": "2026-11-03T16:37:27.248Z",
+  "products": [
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "Ш × В: 50 × 90 см"
+        }
+      ],
+      "id": "mandala",
+      "title": "Панно «Лесное солнце»",
+      "kind": "Панно",
+      "tag": "Особенная работа",
+      "description": "Сотни можжевеловых спилов складываются в цветочный узор. Каждое кольцо неповторимо — рассматривать эту работу можно бесконечно.",
+      "details": "Большое авторское панно. Стоимость зависит от размера и исполнения.",
+      "price": [
+        6000,
+        10000
+      ],
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": true,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "home",
+      "photos": [
+        "v2-40.webp",
+        "v2-15.webp",
+        "v2-32.webp"
+      ],
+      "photo": "v2-40.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "Ш × В: 35 × 35 см"
+        }
+      ],
+      "id": "squirrel",
+      "title": "Белка из можжевельника",
+      "kind": "Фигуры",
+      "tag": "Лесная история",
+      "description": "Озорная белка с пышным хвостом, собранная вручную из природных древесных срезов. Тёплый лесной акцент для дома и бани.",
+      "details": "Декоративная фигура из можжевеловых спилов. Каждый экземпляр может немного отличаться.",
+      "price": 1600,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": true,
+      "featured": true,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "gift",
+      "photos": [
+        "v2-46.webp",
+        "v2-01.webp",
+        "v2-03.webp"
+      ],
+      "photo": "v2-46.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "Ш × В: 100 × 60 см"
+        }
+      ],
+      "id": "lady",
+      "title": "Девушка «Лёгкий силуэт»",
+      "kind": "Фигуры",
+      "tag": "Авторская фигура",
+      "description": "Изящная линия женского силуэта встречается с живым рисунком древесины. Смелая, но удивительно уютная интерьерная работа.",
+      "details": "Авторская декоративная композиция. Способ крепления уточняется при заказе.",
+      "price": 5500,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "home",
+      "photos": [
+        "v2-02.webp",
+        "v2-23.webp",
+        "new-lady-sauna.webp"
+      ],
+      "photo": "v2-02.webp",
+      "photoCaptions": [
+        "Девушка «Лёгкий силуэт»",
+        "Девушка «Лёгкий силуэт»",
+        "Девушка «Лёгкий силуэт» — пример размещения; цена за одно изделие"
+      ],
+      "related": [],
+      "videos": []
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "Ш × В: 30 × 43 см"
+        }
+      ],
+      "id": "rabbit",
+      "title": "Заяц из можжевельника",
+      "kind": "Фигуры",
+      "tag": "Лесная история",
+      "description": "Узнаваемый силуэт зайца, в котором каждый спил хранит свой природный рисунок. Небольшая работа с большим характером.",
+      "details": "Декоративная фигура, возможен повтор на заказ.",
+      "price": 2000,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "gift",
+      "photos": [
+        "v2-06.webp",
+        "new-rabbits-pair.webp"
+      ],
+      "photo": "v2-06.webp",
+      "photoCaptions": [
+        "Заяц из можжевельника",
+        "Заяц из можжевельника — пример размещения; цена за одно изделие"
+      ],
+      "related": [],
+      "videos": []
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "Ш × В: 35 × 30 см"
+        }
+      ],
+      "id": "crescent",
+      "title": "Полумесяц со звездой",
+      "kind": "Декор",
+      "tag": "Символика",
+      "description": "Знакомый символ, собранный из натуральных древесных срезов. Строгая форма и живая природная фактура в одной работе.",
+      "details": "Авторская декоративная композиция с полумесяцем и звездой.",
+      "price": 2000,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "home",
+      "photos": [
+        "v2-31.webp",
+        "v2-07.webp"
+      ],
+      "photo": "v2-31.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "Ш × В: 22 × 22 см"
+        }
+      ],
+      "id": "coaster-set",
+      "title": "Квадратная подставка без рамки",
+      "kind": "Подставки",
+      "tag": "Одна подставка",
+      "description": "Лаконичный квадрат и плотная мозаика древесных срезов. На общей фотографии — несколько вариантов рисунка.",
+      "details": "Вы выбираете одну квадратную подставку без рамки. Точный рисунок и стоимость согласуем. Несколько подставок можно заказать вместе; состав набора определяете вы.",
+      "price": 600,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "home",
+      "photos": [
+        "v2-20.webp"
+      ],
+      "photo": "v2-20.webp",
+      "photoCaptions": [],
+      "related": [
+        "square",
+        "round-coasters",
+        "coaster-handle"
+      ],
+      "videos": [
+        {
+          "src": "veresnik-podstavka-kvadratnaya.mp4",
+          "poster": "veresnik-podstavka-kvadratnaya-poster.webp",
+          "title": "Квадратная подставка без рамки",
+          "duration": 28,
+          "home": false
+        }
+      ]
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "Ш × В: 70 × 40 см"
+        }
+      ],
+      "id": "bears",
+      "title": "Медведь из можжевельника",
+      "kind": "Фигуры",
+      "tag": "Сила леса",
+      "description": "Знакомый лесной силуэт, собранный вручную из множества разных спилов. Природная сила и спокойный характер.",
+      "details": "На фото разные варианты. Цена за одну фигуру.",
+      "price": 3500,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "gift",
+      "photos": [
+        "v2-42.webp",
+        "v2-22.webp",
+        "new-bears-sauna.webp",
+        "new-bears-pair.webp"
+      ],
+      "photo": "v2-42.webp",
+      "photoCaptions": [
+        "Одна фигура медведя",
+        "Варианты исполнения. Цена указана за одну фигуру.",
+        "Медведь из можжевельника — пример размещения; цена за одно изделие",
+        "Медведь из можжевельника — пример размещения; цена за одно изделие"
+      ],
+      "related": [],
+      "videos": [
+        {
+          "src": "veresnik-medved-figura.mp4",
+          "poster": "veresnik-medved-figura-poster.webp",
+          "title": "Медведь: рисунок и объём",
+          "duration": 19,
+          "home": true
+        }
+      ]
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "Ш × В: 60 × 75 см"
+        }
+      ],
+      "id": "tree",
+      "title": "Дерево из спилов",
+      "kind": "Декор",
+      "tag": "Природный мотив",
+      "description": "Крона из множества тёплых древесных кругов и выразительный ствол. Лесной мотив для дома или комнаты отдыха.",
+      "details": "Декоративная настенная или интерьерная композиция, вариант размещения уточняется.",
+      "price": 4200,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "home",
+      "photos": [
+        "v2-29.webp",
+        "v2-37.webp"
+      ],
+      "photo": "v2-29.webp",
+      "photoCaptions": [
+        ""
+      ],
+      "related": [],
+      "videos": []
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "Ш × В: 30 × 20 см"
+        }
+      ],
+      "id": "oils",
+      "title": "Подставка «Ароматы бани»",
+      "kind": "Для бани",
+      "tag": "Полезная деталь",
+      "description": "Флаконы с любимыми банными маслами собраны в одном месте. Порядок, который радует глаз и дополняет интерьер.",
+      "details": "Деревянная подставка для небольших флаконов. Масла в стоимость не включены, если не согласовано иначе.",
+      "price": 1500,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": true,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "bath",
+      "photos": [
+        "v2-17.webp"
+      ],
+      "photo": "v2-17.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "диаметр изделия 53 см,  диаметр зеркала 30 см"
+        }
+      ],
+      "id": "mirror",
+      "title": "Зеркало «Лесное кольцо»",
+      "kind": "Для дома",
+      "tag": "Интерьер",
+      "description": "Круглое зеркало в оправе из натуральных древесных колец. Само отражение становится частью лесной композиции.",
+      "details": "Круглое зеркало с декоративной рамой из можжевеловых спилов.",
+      "price": 3500,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": true,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "home",
+      "photos": [
+        "v2-21.webp",
+        "v2-09.webp"
+      ],
+      "photo": "v2-21.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "Ш × В: 39 × 55 см"
+        }
+      ],
+      "id": "samovar",
+      "title": "Самовар «Чаепитие»",
+      "kind": "Фигуры",
+      "tag": "Русский уют",
+      "description": "Самовар и две чашки из можжевеловых спилов — тёплая история о гостеприимстве, бане и семейных встречах.",
+      "details": "Декоративная композиция, не предназначена для приготовления напитков.",
+      "price": 2700,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": true,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "gift",
+      "photos": [
+        "v2-08.webp"
+      ],
+      "photo": "v2-08.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "Ш × В: 70 × 50 см"
+        }
+      ],
+      "id": "dolphins",
+      "title": "Дельфины из можжевельника",
+      "kind": "Фигуры",
+      "tag": "Вдохновение",
+      "description": "Лёгкое движение дельфина в тёплой древесной мозаике. Необычная композиция для дома или банной комнаты отдыха.",
+      "details": "На фото представлены варианты исполнения. Цена указана за одну фигуру; наличие уточняется.",
+      "price": 3000,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "order",
+      "purposes": "gift",
+      "photos": [
+        "v2-05.webp",
+        "v2-04.webp"
+      ],
+      "photo": "v2-05.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "id": "screens",
+      "title": "Экраны «Тёплый свет»",
+      "kind": "Для бани",
+      "tag": "Мягкий свет",
+      "description": "Деревянные экраны бережно оформляют банное освещение: мягкие линии, природные срезы и уютная игра света.",
+      "details": "Декоративные деревянные экраны для светильников. Размер, монтаж и пригодность для конкретного светильника и помещения нужно согласовать.",
+      "price": 1500,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": true,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "bath",
+      "photos": [
+        "v2-10.webp",
+        "v2-11.webp"
+      ],
+      "photo": "v2-10.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "id": "headrest",
+      "title": "Подголовник «Тёплый отдых»",
+      "kind": "Для бани",
+      "tag": "Для отдыха",
+      "description": "Удобная деревянная опора для головы в бане. Простая форма, плавный изгиб и тщательно обработанная поверхность.",
+      "details": "Деревянный банный подголовник, точные размеры уточняются.",
+      "price": 1500,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": true,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "bath",
+      "photos": [
+        "v2-12.webp"
+      ],
+      "photo": "v2-12.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "id": "any-idea",
+      "title": "Любое ваше предложение",
+      "kind": "На заказ",
+      "tag": "Ваша идея",
+      "description": "От чистого листа до вещи с характером. Расскажите о замысле — Ильдар создаст изделие по вашим пожеланиям.",
+      "details": "Фигуры, панно, оформление для бани, подарки и кованые изделия. Размеры, сроки и цена согласуются лично с мастером.",
+      "price": null,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": true,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "all",
+      "photos": [
+        "your-idea.svg"
+      ],
+      "photo": "your-idea.svg",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "Ш × В: 80 × 40 см"
+        }
+      ],
+      "id": "lion",
+      "title": "Лев из можжевельника",
+      "kind": "Фигуры",
+      "tag": "С характером",
+      "description": "Сильный силуэт царя зверей в мозаике из настоящих спилов. Красота дерева раскрывается в каждой детали.",
+      "details": "Авторская декоративная фигура льва из древесных срезов.",
+      "price": 3200,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": true,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "gift",
+      "photos": [
+        "v2-13.webp"
+      ],
+      "photo": "v2-13.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "id": "square",
+      "title": "Квадратная подставка с рамкой",
+      "kind": "Подставки",
+      "tag": "Для стола",
+      "description": "Каждый древесный круг непохож на соседний. Полезная деталь для сервировки с природным характером.",
+      "details": "Подставка под горячее с обрамлением из срезов. Ориентир 500–800 ₽ за одну штуку из исходного каталога; размер и рисунок согласуем.",
+      "price": [
+        500,
+        800
+      ],
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "home",
+      "photos": [
+        "v2-41.webp",
+        "v2-14.webp"
+      ],
+      "photo": "v2-41.webp",
+      "photoCaptions": [],
+      "related": [
+        "coaster-set",
+        "round-coasters",
+        "coaster-handle"
+      ],
+      "videos": []
+    },
+    {
+      "id": "ceiling",
+      "title": "Потолочное панно «Сияние леса»",
+      "kind": "Для бани",
+      "tag": "Особый проект",
+      "description": "Масштабная композиция из спилов с мягкой подсветкой создаёт выразительный акцент в банном интерьере.",
+      "details": "Изготавливается под размеры помещения. Условия освещения, крепления и пожарной безопасности согласуются отдельно.",
+      "price": null,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "bath",
+      "photos": [
+        "v2-16.webp"
+      ],
+      "photo": "v2-16.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "id": "forge",
+      "title": "Кочерга «У очага»",
+      "kind": "Ковка",
+      "tag": "Работа с металлом",
+      "description": "Простой, выразительный инструмент для заботы об огне: металлическая рабочая часть и деревянная рукоять. Можно заказать отдельно или вместе с совком и щёткой.",
+      "details": "Цена за одну кочергу. Размеры, исполнение и комплектацию уточняйте. На общих фотографиях показаны также другие инструменты.",
+      "price": 1500,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "bath",
+      "photos": [
+        "v2-26.webp",
+        "v2-18.webp",
+        "v2-38.webp",
+        "v2-39.webp",
+        "new-hearth-tools.webp"
+      ],
+      "photo": "v2-26.webp",
+      "photoCaptions": [
+        "Кованые принадлежности",
+        "Кованые принадлежности",
+        "Кованые принадлежности",
+        "Кованые принадлежности",
+        "Кованые принадлежности — пример размещения; цена за одно изделие"
+      ],
+      "related": [
+        "hearth-shovel",
+        "hearth-brush",
+        "hearth-set"
+      ],
+      "videos": [
+        {
+          "src": "hearth-tools.mp4",
+          "poster": "hearth-tools-poster.webp",
+          "title": "Кочерга, совок и щётка — обзор комплекта",
+          "duration": 0,
+          "home": false
+        }
+      ]
+    },
+    {
+      "id": "candles-small",
+      "title": "Свечи «Лесной огонёк»",
+      "kind": "Подарки",
+      "tag": "Готовый подарок",
+      "description": "Небольшие подсвечники с натуральной древесной фактурой и аккуратной упаковкой. Тёплый подарок без лишних слов.",
+      "details": "Ориентировочная стоимость одного подарочного набора. Свечи использовать только после снятия упаковки и на безопасной поверхности.",
+      "price": 1000,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": true,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "gift",
+      "photos": [
+        "v2-19.webp",
+        "v2-27.webp",
+        "v2-35.webp"
+      ],
+      "photo": "v2-19.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "id": "heart",
+      "title": "Подголовник из можжевеловых спилов",
+      "kind": "Для бани",
+      "tag": "Для отдыха",
+      "description": "Изогнутая деревянная опора с мозаикой из можжевеловых спилов. На фотографиях хорошо видны форма и основание подголовника.",
+      "details": "Подголовник для бани. Размер, удобное положение и условия использования обсудим при заказе. Рабочий ориентир цены — предварительная оценка, а не подтверждённый прайс мастера.",
+      "price": 1500,
+      "priceFrom": false,
+      "estimate": true,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "bath",
+      "photos": [
+        "v2-36.webp",
+        "v2-47.webp"
+      ],
+      "photo": "v2-36.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "id": "wall-bath",
+      "title": "Панно для парной",
+      "kind": "Для бани",
+      "tag": "Индивидуальный размер",
+      "description": "Можжевеловые спилы становятся частью пространства: выразительная деревянная композиция для банного интерьера.",
+      "details": "Авторская работа по размерам и условиям помещения. Монтаж и пригодность для парной обсуждаются отдельно.",
+      "price": null,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "bath",
+      "photos": [
+        "v2-25.webp"
+      ],
+      "photo": "v2-25.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "id": "hangings",
+      "title": "Подвески «Лесной дождь»",
+      "kind": "Для бани",
+      "tag": "Природный декор",
+      "description": "Лёгкие ряды древесных колец оживляют пространство и напоминают о тихом лесном дожде.",
+      "details": "Подвесной декор из спилов. От 1 500 ₽ — ориентир из исходного каталога. Количество нитей, размеры и итоговую стоимость согласуем.",
+      "price": 1500,
+      "priceFrom": true,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "bath",
+      "photos": [
+        "v2-28.webp",
+        "v2-34.webp"
+      ],
+      "photo": "v2-28.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "Ø: 22 см"
+        }
+      ],
+      "id": "coaster-handle",
+      "title": "Подставка с ручкой",
+      "kind": "Подставки",
+      "tag": "Горячее под рукой",
+      "description": "Приятная деревянная ручка и природная мозаика срезов: хочется и пользоваться, и разглядывать.",
+      "details": "Одна подставка с ручкой. На общей фотографии она показана вместе с круглыми подставками, которые заказываются отдельно. Размер и стоимость уточняются.",
+      "price": [
+        500,
+        800
+      ],
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "home",
+      "photos": [
+        "v2-30.webp",
+        "v2-45.webp"
+      ],
+      "photo": "v2-30.webp",
+      "photoCaptions": [
+        "Подставка с ручкой",
+        "Общая фотография ассортимента. Подставка с ручкой находится в центре."
+      ],
+      "related": [
+        "round-coasters",
+        "square",
+        "coaster-set"
+      ],
+      "videos": [
+        {
+          "src": "veresnik-podstavka-s-ruchkoy.mp4",
+          "poster": "veresnik-podstavka-s-ruchkoy-poster.webp",
+          "title": "Подставка с ручкой",
+          "duration": 23,
+          "home": false
+        }
+      ]
+    },
+    {
+      "id": "broom",
+      "title": "Веник «Лесной узор»",
+      "kind": "Декор",
+      "tag": "Для банной атмосферы",
+      "description": "Знакомая банная форма, собранная из можжевеловых спилов. Необычная деталь для интерьера парной или комнаты отдыха.",
+      "details": "Декоративный веник из спилов; не предназначен для парения.",
+      "price": 900,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "bath",
+      "photos": [
+        "v2-33.webp"
+      ],
+      "photo": "v2-33.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "sizeRows": [],
+      "id": "candles-large",
+      "title": "Подсвечник «Три огонька»",
+      "kind": "Подарки",
+      "tag": "Тёплый подарок",
+      "description": "Три свечи в цельной древесной композиции. Мягкий свет, живой рисунок дерева и уют спокойного вечера.",
+      "details": "Подарочный подсвечник с тремя свечами. 1 500 ₽ — рабочая предварительная оценка; окончательная цена согласуется с Ильдаром. Перед использованием снять упаковку.",
+      "price": 700,
+      "priceFrom": false,
+      "estimate": true,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "gift",
+      "photos": [
+        "v2-43.webp"
+      ],
+      "photo": "v2-43.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "Ø: 21 см"
+        }
+      ],
+      "id": "horseshoe",
+      "title": "Подкова «На счастье»",
+      "kind": "Декор",
+      "tag": "Добрый символ",
+      "description": "Маленькая деревянная подкова — простой знак доброго пожелания, созданный из настоящих спилов.",
+      "details": "Декоративная подкова из можжевельника.",
+      "price": 500,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "gift",
+      "photos": [
+        "v2-44.webp"
+      ],
+      "photo": "v2-44.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "",
+          "value": "d16 - 500 руб,  d22 - 650 руб"
+        }
+      ],
+      "id": "round-coasters",
+      "title": "Круглая подставка под горячее",
+      "kind": "Подставки",
+      "tag": "Одна подставка",
+      "description": "Круглая подставка из спилов: рисунок, оттенки и размер выбираем для вашего стола.",
+      "details": "Цена за одну круглую подставку — предварительный ориентир. Общая фотография показывает ассортимент, не комплект. Подставка с ручкой доступна отдельной карточкой.",
+      "price": [
+        500,
+        650
+      ],
+      "priceFrom": false,
+      "estimate": true,
+      "hidden": false,
+      "isNew": false,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "home",
+      "photos": [
+        "v2-24.webp",
+        "v2-45.webp"
+      ],
+      "photo": "v2-24.webp",
+      "photoCaptions": [
+        "Круглая подставка крупным планом",
+        "Ассортимент: круглые формы и подставка с ручкой. Каждая выбирается отдельно."
+      ],
+      "related": [
+        "coaster-handle",
+        "square",
+        "coaster-set"
+      ],
+      "videos": [
+        {
+          "src": "veresnik-podstavka-kruglaya.mp4",
+          "poster": "veresnik-podstavka-kruglaya-poster.webp",
+          "title": "Круглая подставка: небольшой вариант",
+          "duration": 23,
+          "home": false
+        },
+        {
+          "src": "veresnik-podstavka-serdtse.mp4",
+          "poster": "veresnik-podstavka-serdtse-poster.webp",
+          "title": "Круглая подставка: крупный вариант",
+          "duration": 13,
+          "home": false
+        }
+      ]
+    },
+    {
+      "id": "pillows",
+      "title": "Подушка «Хвойный отдых»",
+      "kind": "Для бани",
+      "tag": "Можжевеловое наполнение",
+      "description": "Мягкая подушка ручной работы с наполнением из можжевеловой стружки и небольших древесных фрагментов. Для уютного отдыха в бане или дома.",
+      "details": "Аромат зависит от условий и времени использования. Не является лечебным или ортопедическим изделием.",
+      "price": 800,
+      "priceFrom": false,
+      "estimate": false,
+      "hidden": false,
+      "isNew": false,
+      "featured": true,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "bath",
+      "photos": [
+        "v2-48.webp"
+      ],
+      "photo": "v2-48.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "id": "panel-light",
+      "title": "Панно с подсветкой «Тёплое солнце»",
+      "kind": "Панно",
+      "tag": "Новинка мастерской",
+      "description": "Деревянный солнечный узор оживает в мягком свете по периметру. Подсветка подчёркивает каждый спил и превращает панно в тёплый акцент пространства.",
+      "details": "Горизонтальное панно в раме с подсветкой. Размер, комплектацию подсветки, подключение и место установки согласуем отдельно. Пригодность для конкретной парной уточняется.",
+      "price": 12000,
+      "priceFrom": false,
+      "estimate": true,
+      "hidden": false,
+      "isNew": true,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "bath",
+      "photos": [
+        "new-panel-light.webp"
+      ],
+      "photo": "new-panel-light.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "id": "panel-sun-wide",
+      "title": "Панно «Солнечный круг»",
+      "kind": "Панно",
+      "tag": "Новинка мастерской",
+      "description": "Солнечная розетка в окружении природных колец и вытянутых лепестков. Светлая рама собирает рисунок в цельную горизонтальную композицию — для стены, к которой хочется возвращаться взглядом.",
+      "details": "Горизонтальное панно без подсветки. Размер и крепление обсуждаются при заказе.",
+      "price": 8500,
+      "priceFrom": false,
+      "estimate": true,
+      "hidden": false,
+      "isNew": true,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "home",
+      "photos": [
+        "new-panel-sun-wide.webp",
+        "new-panel-sun-detail.webp"
+      ],
+      "photo": "new-panel-sun-wide.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "id": "panel-flower",
+      "title": "Панно «Лесной цветок»",
+      "kind": "Панно",
+      "tag": "Новинка мастерской",
+      "description": "Из множества небольших спилов вырастает один выразительный цветок. Тёмный стебель, светлые лепестки и живой рисунок дерева делают эту вертикальную работу спокойным, тёплым акцентом дома.",
+      "details": "Вертикальное панно в светлой раме. Размер и способ крепления согласуем лично.",
+      "price": 9500,
+      "priceFrom": false,
+      "estimate": true,
+      "hidden": false,
+      "isNew": true,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "home",
+      "photos": [
+        "new-panel-flower.webp",
+        "new-panel-flower-angle.webp"
+      ],
+      "photo": "new-panel-flower.webp",
+      "photoCaptions": [],
+      "related": [],
+      "videos": []
+    },
+    {
+      "sizeRows": [
+        {
+          "label": "Кочерга",
+          "ref": "forge"
+        },
+        {
+          "label": "Совок",
+          "ref": "hearth-shovel"
+        },
+        {
+          "label": "Щётка",
+          "ref": "hearth-brush"
+        }
+      ],
+      "id": "hearth-set",
+      "title": "Набор «У очага»",
+      "kind": "Набор для очага",
+      "tag": "Новинка мастерской",
+      "description": "Три нужных инструмента в едином характере: кочерга, совок и щётка. Для тех, кто хочет собрать всё для ухода за очагом в одном заказе.",
+      "details": "Предварительная цена за три инструмента. Наличие и включение настенного держателя согласуются отдельно. Каждый инструмент также доступен поштучно.",
+      "price": 3900,
+      "priceFrom": false,
+      "estimate": true,
+      "hidden": false,
+      "isNew": true,
+      "featured": false,
+      "oldPrice": null,
+      "availability": "ask",
+      "purposes": "bath",
+      "photos": [
+        "new-hearth-tools.webp"
+      ],
+      "photo": "new-hearth-tools.webp",
+      "photoCaptions": [],
+      "related": [
+        "forge",
+        "hearth-shovel",
+        "hearth-brush"
+      ],
+      "videos": [
+        {
+          "src": "hearth-tools.mp4",
+          "poster": "hearth-tools-poster.webp",
+          "title": "Кочерга, совок и щётка — обзор комплекта",
+          "duration": 0,
+          "home": false
+        }
+      ]
+    }
+  ]
+}

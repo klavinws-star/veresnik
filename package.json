@@ -1,0 +1,13 @@
+{
+  "name": "veresnik",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Responsive product showcase for a juniper wood workshop",
+  "scripts": {
+    "start": "node scripts/preview.cjs",
+    "test": "node scripts/check.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
