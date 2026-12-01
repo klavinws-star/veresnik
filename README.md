@@ -32,31 +32,23 @@
 
 ### Визуальный язык
 
-Глубокий хвойный зелёный, тёплая древесина и спокойные золотистые акценты. Cormorant Garamond и Manrope связывают ремесленный характер мастерской с современным интерфейсом. Изделия остаются главным визуальным акцентом.
+Глубокий хвойный зелёный, тёплая древесина и спокойные золотистые акценты. Изделия остаются главным визуальным акцентом.
 
-[![Главная страница сайта](docs/screenshots/desktop-home.jpg)](docs/screenshots/desktop-home.jpg)
+![Фирменная палитра и типографика](docs/showcase/visual-system.svg)
 
-### Каталог и изучение изделия
+### Компьютер и планшет
 
-| Каталог | Карточка изделия |
-| :---: | :---: |
-| [![Каталог](docs/screenshots/desktop-catalog.jpg)](docs/screenshots/desktop-catalog.jpg) | [![Карточка](docs/screenshots/desktop-product.jpg)](docs/screenshots/desktop-product.jpg) |
+[![Адаптивные интерфейсы компьютера и планшета](docs/showcase/responsive-gallery.svg)](docs/GALLERY.md)
 
-### История материала и интерактивное сравнение
+### Ключевые сценарии
 
-| Витрина | До / после |
-| :---: | :---: |
-| [![Витрина](docs/screenshots/desktop-story.jpg)](docs/screenshots/desktop-story.jpg) | [![Сравнение](docs/screenshots/desktop-comparison.jpg)](docs/screenshots/desktop-comparison.jpg) |
+[![Каталог, карточка, подборка и сравнение](docs/showcase/desktop-gallery.svg)](docs/GALLERY.md)
 
 ### Мобильная версия
 
-<div align="center">
-<a href="docs/screenshots/mobile-home.jpg"><img src="docs/screenshots/mobile-home.jpg" width="30%" alt="Главная"></a> &nbsp; <a href="docs/screenshots/mobile-catalog.jpg"><img src="docs/screenshots/mobile-catalog.jpg" width="30%" alt="Каталог"></a> &nbsp; <a href="docs/screenshots/mobile-product.jpg"><img src="docs/screenshots/mobile-product.jpg" width="30%" alt="Карточка"></a>
-</div>
+[![Главная, каталог, карточка и подборка на телефоне](docs/showcase/mobile-gallery.svg)](docs/GALLERY.md)
 
-<p align="center"><sub>Главная · Каталог · Карточка изделия — реальные снимки Chrome при ширине 390 px.</sub></p>
-
-[Все 14 снимков, включая планшет, подборку и мобильную навигацию](docs/GALLERY.md)
+[Все 14 оригинальных снимков в полном разрешении](docs/GALLERY.md)
 
 ## 03 / Реализация
 
