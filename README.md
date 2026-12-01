@@ -12,7 +12,9 @@
 
 </div>
 
-[![Первый экран](docs/screenshots/desktop-home.jpg)](https://veresnik.netlify.app/)
+[![Вересник — анимированная презентация мастерской](docs/showcase/cover.svg)](https://klavinws-star.github.io/klavinws-star/veresnik/)
+
+[Интерактивная презентация](https://klavinws-star.github.io/klavinws-star/veresnik/) · [Оригинальный снимок](docs/screenshots/desktop-home.jpg)
 
 ## О проекте
 
