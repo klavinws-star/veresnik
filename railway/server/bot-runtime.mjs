@@ -1,4 +1,3 @@
-import fs from 'node:fs/promises';
 import {timingSafeEqual,randomBytes} from 'node:crypto';
 import {createBot} from './bot-core.mjs';
 import seed from './seed.json' with {type:'json'};
@@ -16,19 +15,18 @@ export async function botWebhook(req){
  try{await bot.handle(await req.json());return new Response('ok',{status:200})}
  catch{console.error('bot update processing failed');return new Response(null,{status:503})}
 }
+let starting=false,retryTimer,deliveryTimer;
 export async function startBot(){
  if(!bot){console.log('Telegram bot disabled or incomplete configuration');return}
+ if(starting||active)return;starting=true;
  try{
   const me=await telegram('getMe',{});if(me.username?.toLowerCase()!=='veresnikshopbot'){console.error('Unexpected Telegram bot username; activation stopped');return}
-  await telegram('setMyName',{name:'Вересник | Мастерская'});
-  try{const form=new FormData();form.append('photo',JSON.stringify({type:'static',photo:'attach://avatar'}));form.append('avatar',new Blob([await fs.readFile(new URL('./bot-avatar.jpg',import.meta.url))],{type:'image/jpeg'}),'veresnik.jpg');if(!await store.get('profile-v3',{type:'json'})){const r=await fetch('https://api.telegram.org/bot'+token+'/setMyProfilePhoto',{method:'POST',body:form,signal:AbortSignal.timeout(15000)});const j=await r.json();if(j.ok){await store.setJSON('profile-v3',{applied:true});console.log('Telegram profile photo updated')}else console.log('Telegram profile photo rejected: '+r.status)}}catch{console.log('Telegram profile photo update failed')}
-  await telegram('setMyCommands',{commands:[{command:'start',description:'Главное меню'},{command:'menu',description:'Открыть меню'},{command:'catalog',description:'Каталог изделий'},{command:'search',description:'Поиск по названию'}]});
-  await telegram('setMyDescription',{description:'Мастерская «Вересник». Выберите изделие из можжевельника или оформите индивидуальную заявку мастеру.'});
-  await telegram('setMyShortDescription',{short_description:'Изделия из можжевельника · каталог и заявки мастеру'});
   await telegram('setWebhook',{url:base+'/api/telegram/webhook',secret_token:secret,max_connections:1,allowed_updates:['message','callback_query']});
-  active=true;console.log('Telegram webhook configured for @'+me.username);try{await telegram('setChatMenuButton',{menu_button:{type:'web_app',text:'Магазин',web_app:{url:base+'/mini-shop.html'}}});console.log('Telegram mini shop menu enabled')}catch{console.error('Telegram mini shop menu setup failed')}
-  const tick=()=>bot.retry().catch(()=>console.error('bot retry failed'));setInterval(tick,60000).unref();tick();
- }catch{console.error('Telegram bot activation failed')}
+  active=true;console.log('Telegram webhook configured for @'+me.username);
+  const tick=()=>bot.retry().catch(()=>console.error('bot retry failed'));if(!deliveryTimer){deliveryTimer=setInterval(tick,60000);deliveryTimer.unref()}tick();
+  const optional=[['setChatMenuButton',{menu_button:{type:'web_app',text:'Магазин',web_app:{url:base+'/mini-shop.html'}}}],['setMyName',{name:'Вересник | Мастерская'}],['setMyCommands',{commands:[{command:'start',description:'Главное меню'},{command:'menu',description:'Открыть меню'},{command:'catalog',description:'Каталог изделий'},{command:'search',description:'Поиск по названию'}]}],['setMyDescription',{description:'Мастерская «Вересник». Выберите изделие из можжевельника или оформите индивидуальную заявку мастеру.'}],['setMyShortDescription',{short_description:'Изделия из можжевельника · каталог и заявки мастеру'}]];
+  for(const [method,args] of optional)try{await telegram(method,args)}catch{console.error('Telegram optional profile action failed: '+method)}
+ }catch{console.error('Telegram bot activation failed; retry scheduled');clearTimeout(retryTimer);retryTimer=setTimeout(startBot,60000);retryTimer.unref()}finally{starting=false}
 }
 
 const rates=new Map();let globalMinute=0,globalCount=0;

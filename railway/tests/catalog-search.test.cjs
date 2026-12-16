@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),C=require('../public/catalog-search.js'),{products}=require('../server/seed.json');
+const list=products.filter(p=>!p.hidden&&p.id!=='any-idea');
+for(const p of list)assert(C.search(list,p.title).some(x=>x.id===p.id),p.id);
+for(const q of ['белку','белочка','белка','белкка','блека'])assert.equal(C.search(list,q)[0]?.id,'squirrel',q);
+assert.equal(C.search(list,'зайчик')[0]?.id,'rabbit');
+assert.equal(C.search(list,'зеркальце')[0]?.id,'mirror');
+assert.equal(C.search(list,'абракадабра').length,0);
+const gifts=C.filter(list,{category:'gift',max:3000});assert(gifts.length>0);assert(gifts.every(p=>C.bounds(p).hi<=3000&&!C.bounds(p).open));
+assert(!C.filter(list,{max:1500}).some(p=>p.id==='hangings'));
+assert.equal(C.size(list.find(p=>p.id==='mirror')),53);
+assert.equal(C.size(list.find(p=>p.id==='mandala')),90);
+assert.equal(C.size(list.find(p=>p.id==='round-coasters')),22);
+assert.equal(C.size(list.find(p=>p.id==='hearth-set')),null);
+assert(C.filter(list,{size:'small'}).every(p=>C.size(p)<=30));
+assert(C.filter(list,{stock:'order'}).every(p=>p.availability==='order'));
+assert(C.related(list,list.find(p=>p.id==='squirrel')).every(p=>p.id!=='squirrel'));
+console.log('PASS: '+list.length+' products, exact titles, Russian inflections, aliases, typos, strict budgets, dimensions, stock and recommendations');
