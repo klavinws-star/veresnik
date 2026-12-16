@@ -10,7 +10,7 @@ function selection(v,list){
 }
 const string=(v,n)=>String(v??'').slice(0,n);
 function orderView(o){
- return {id:o.id,type:o.type,status:o.status,created:o.created,updated:o.updated,delivered:!!o.delivered,total:string(o.total,200),items:(o.items||[]).slice(0,16).map(x=>({id:string(x.id,80),title:string(x.title,150),qty:x.qty,price:string(x.price,100),subtotal:string(x.subtotal,100)})),note:string(o.note,2000),dimensions:string(o.dimensions,300),delivery:o.delivery||'',photos:(o.photos?.length||0)+(o.miniPhotos?.length||0)};
+ return {id:o.id,type:o.type,status:o.status,created:o.created,updated:o.updated,delivered:!!o.delivered,total:string(o.total,200),agreedPrice:o.agreedPrice??null,dueDate:string(o.dueDate,10),items:(o.items||[]).slice(0,16).map(x=>({id:string(x.id,80),title:string(x.title,150),qty:x.qty,price:string(x.price,100),subtotal:string(x.subtotal,100)})),note:string(o.note,2000),dimensions:string(o.dimensions,300),delivery:o.delivery||'',photos:(o.photos?.length||0)+(o.miniPhotos?.length||0)};
 }
 export function createMiniProfile({store,token,site,catalog,allow,clock=()=>Date.now()}){
  const response=(obj,status=200)=>Response.json(obj,{status,headers:{'Cache-Control':'no-store'}});
@@ -25,7 +25,7 @@ export function createMiniProfile({store,token,site,catalog,allow,clock=()=>Date
  if(b.action==='load'||b.action==='save'){
  const list=await catalog();const record=await read(),old=record?.data||empty();
  const state={version:old.version,...selection(old,list)};
- if(b.action==='load')return response({name:u.name,account:u.id,state});
+ if(b.action==='load')return response({name:u.name,account:u.id,state,master:(await store.get('owner',{type:'json'}))?.id===u.id});
  if(!Number.isSafeInteger(b.version)||b.version<0)throw fail(400,'Некорректная версия.');
  const next=selection(b.state,list);
  if(b.version!==old.version)return response({error:'Подборка изменена на другом устройстве.',state},409);

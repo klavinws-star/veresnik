@@ -1,3 +1,4 @@
+import {createMiniWorkshop} from './mini-workshop.mjs';
 import {createMiniProfile} from './mini-profile.mjs';
 import {createMiniCheckout} from './mini-checkout.mjs';
 import {timingSafeEqual,randomBytes} from 'node:crypto';
@@ -54,3 +55,13 @@ function allowMini(user,ip){const minute=Math.floor(Date.now()/60000);if(minute!
 export const miniCheckout=createMiniCheckout({token,site:base,catalog,bot,ready:async()=>active&&!!(await store.get('owner',{type:'json'})),allow:allowMini});
 
 export const miniProfile=createMiniProfile({store,token,site:base,catalog,allow:allowMini});
+
+async function downloadPhoto(fileId){
+ const f=await telegram('getFile',{file_id:fileId});
+ if(!f?.file_path||!/^photos\/[A-Za-z0-9_.-]+$/.test(f.file_path)||f.file_size>5000000)throw Error('Photo unavailable');
+ const response=await fetch('https://api.telegram.org/file/bot'+token+'/'+f.file_path,{signal:AbortSignal.timeout(15000),redirect:'error'});
+ if(!response.ok||!response.body)throw Error('Photo unavailable');
+ const chunks=[];let n=0;for await(const part of response.body){n+=part.length;if(n>5000000)throw Error('Photo too large');chunks.push(part)}
+ return Buffer.concat(chunks)
+}
+export const miniWorkshop=createMiniWorkshop({store,token,site:base,bot,allow:allowMini,downloadPhoto});
