@@ -27,17 +27,21 @@ export function createBot({store,catalog,telegram,ownerCode,site,clock=now}){
  async function getUser(id){return await get('user/'+id)||{step:'menu',draft:null,orders:[],lastUpdate:-1}}
  async function getOwner(){return (await get('owner'))?.id}
  const orderKey=id=>'order/'+id;
- const summary=o=>['Заявка №'+o.id,'Тип: '+({product:'Изделие',custom:'Индивидуальный заказ',question:'Вопрос'}[o.type]),...(o.items||[]).map(x=>x.title+' — '+x.qty+' шт. ('+x.price+')'),'Имя: '+o.name,'Город: '+(o.city||'не указан'),'Контакт: '+(o.contact||'через Telegram'),'Пожелания: '+(o.note||'Без дополнительных пожеланий')].join('\n');
- function orderPresentation(o){const lines=(o.items||[]).map(x=>'<b>'+esc(clean(x.title,90))+'</b>\n'+x.qty+' шт. · '+esc(x.price));return ['<b>Новая заявка</b> · <code>'+esc(o.id)+'</code>',lines.length?lines.join('\n\n'):esc(o.type==='question'?'Вопрос мастеру':'Индивидуальный заказ'),'<b>Клиент</b>\n'+esc(o.name)+(o.username?' · @'+esc(o.username):'')+'\n'+esc(o.contact||'Telegram')+(o.city?' · '+esc(o.city):''),o.note?'<b>Пожелания</b>\n'+esc(clean(o.note,700)):'',o.photos?.length?'📎 Фото: '+o.photos.length:'','<i>Подробности доступны в управлении мастерской.</i>'].filter(Boolean).join('\n\n')}
+ const miniId=(user,rid)=>digest('mini-v6:'+user+':'+rid).slice(0,16);
+ const receipt=o=>({id:o.id,status:o.status,delivered:!!o.delivered,total:o.total||'',fingerprint:o.fingerprint});
+ const deliveryText={agree:'По согласованию',pickup:'Самовывоз',delivery:'Доставка по согласованию'};
+ const summary=o=>['Заявка №'+o.id,'Тип: '+({product:'Изделие',custom:'Индивидуальный заказ',question:'Вопрос'}[o.type]),...(o.items||[]).map(x=>x.title+' — '+x.qty+' шт. ('+x.price+')'),'Имя: '+o.name,'Город: '+(o.city||'не указан'),'Контакт: '+(o.contact||'через Telegram'),...(o.delivery?['Получение: '+deliveryText[o.delivery]]:[]),...(o.dimensions?['Размеры: '+o.dimensions]:[]),...(o.total?['Предварительный итог: '+o.total]:[]),'Пожелания: '+(o.note||'Без дополнительных пожеланий')].join('\n');
+ function orderPresentation(o){const lines=(o.items||[]).map(x=>'<b>'+esc(clean(x.title,90))+'</b>\n'+x.qty+' шт. · '+esc(x.price));return ['<b>Новая заявка</b> · <code>'+esc(o.id)+'</code>',lines.length?lines.join('\n\n'):esc(o.type==='question'?'Вопрос мастеру':'Индивидуальный заказ'),'<b>Клиент</b>\n'+esc(o.name)+(o.username?' · @'+esc(o.username):'')+'\n'+esc(o.contact||'Telegram')+(o.city?' · '+esc(o.city):''),o.delivery?'<b>Получение</b> · '+esc(deliveryText[o.delivery]):'',o.dimensions?'<b>Размеры</b>\n'+esc(o.dimensions):'',o.total?'<b>Предварительный итог</b> · '+esc(o.total):'',o.note?'<b>Пожелания</b>\n'+esc(clean(o.note,700)):'',(o.photos?.length||o.miniPhotos?.length)?'📎 Фото: '+((o.photos?.length||0)+(o.miniPhotos?.length||0)):'','<i>Подробности доступны в управлении мастерской.</i>'].filter(Boolean).join('\n\n')}
  function ownerButtons(o){const rows=[];if(o.username)rows.push([{text:'Написать клиенту',url:'https://t.me/'+o.username}]);else rows.push([{text:'Профиль клиента',url:'tg://user?id='+o.userId}]);if(o.status==='new')rows.push([btn('Принять','status:'+o.id+':accepted')]);if(o.status==='accepted')rows.push([btn('В работу','status:'+o.id+':working')]);if(o.status==='working')rows.push([btn('Выполнено','status:'+o.id+':done')]);return kb(rows)}
- async function indexOrder(id){for(let i=0;i<8;i++){const r=await store.getWithMetadata('order-index',{type:'json'});const ids=new Set(r?.data||[]);ids.add(id);const w=await store.setJSON('order-index',[...ids],r?{onlyIfMatch:r.etag}:{onlyIfNew:true});if(w.modified)return}throw Error('index contention')}
- async function pending(id,add){for(let i=0;i<8;i++){const r=await store.getWithMetadata('pending',{type:'json'});const ids=new Set(r?.data||[]);if(add)ids.add(id);else ids.delete(id);const w=await store.setJSON('pending',[...ids],r?{onlyIfMatch:r.etag}:{onlyIfNew:true});if(w.modified)return}throw Error('pending contention')}
+ async function indexOrder(id){for(let i=0;i<8;i++){const r=await store.getWithMetadata('order-index',{type:'json'});const ids=new Set(r?.data||[]);if(ids.has(id))return;ids.add(id);const w=await store.setJSON('order-index',[...ids],r?{onlyIfMatch:r.etag}:{onlyIfNew:true});if(w.modified)return}throw Error('index contention')}
+ async function pending(id,add){for(let i=0;i<8;i++){const r=await store.getWithMetadata('pending',{type:'json'});const ids=new Set(r?.data||[]);if(ids.has(id)===add)return;if(add)ids.add(id);else ids.delete(id);const w=await store.setJSON('pending',[...ids],r?{onlyIfMatch:r.etag}:{onlyIfNew:true});if(w.modified)return}throw Error('pending contention')}
  async function notify(o){
   const owner=await getOwner();if(!owner)return false;
   if(o.delivered)return true;
   try{
    if(!o.notification){const m=await formatted(owner,orderPresentation(o),ownerButtons(o));o.notification=m?.message_id||true;await save(orderKey(o.id),o);if(o.userId===owner)console.log('Shop self-order notification accepted by Telegram: '+o.id)}
    let i=o.photosSent||0;for(;i<(o.photos||[]).length;i++){await telegram('sendPhoto',{chat_id:owner,photo:o.photos[i],caption:'Заявка №'+o.id});o.photosSent=i+1;await save(orderKey(o.id),o)}
+   let j=o.miniPhotosSent||0;for(;j<(o.miniPhotos||[]).length;j++){await telegram('sendPhoto',{chat_id:owner,photo:Buffer.from(o.miniPhotos[j],'base64'),caption:'Заявка №'+o.id});o.miniPhotosSent=j+1;await save(orderKey(o.id),o)}
    o.delivered=true;await save(orderKey(o.id),o);await pending(o.id,false);return true
   }catch{return false}
  }
@@ -89,7 +93,7 @@ export function createBot({store,catalog,telegram,ownerCode,site,clock=now}){
    const p=(await catalog()).find(p=>!p.hidden&&p.id!=='any-idea'&&p.id===a.slice(5));if(!p){await send(id,'Изделие недоступно. Откройте каталог.',menu())}else{const d=draft('product',from);d.items=[{id:p.id,title:p.title,price:price(p),qty:1}];s.draft=d;s.step='qty';const photo=p.photos?.[0];if(photo){const url=new URL(photo.startsWith('/')?photo:'/assets/'+photo,site).href;await telegram('sendPhoto',{chat_id:id,photo:url,caption:clean(p.title+'\n'+price(p)+'\n'+(p.description||''),900)}).catch(()=>{})}await send(id,p.title+'\nСколько изделий нужно? Введите число от 1 до 99.',back())}
   }else if(a==='custom'||a==='question'||t==='/start question'){s.draft=draft(t==='/start question'?'question':a,from);s.step='note';await send(id,a==='custom'?'Опишите изделие, размер и пожелания.':'Напишите ваш вопрос мастеру.',back())}
   else if(a==='help'){await send(id,'Изделия изготавливаются вручную. Наличие, окончательная стоимость, оплата и доставка согласовываются с мастером индивидуально. Онлайн-оплаты нет.',menu())}
-  else if(a==='orders'||t==='/start orders'){const list=[];for(const oid of s.orders.slice(-10).reverse()){const o=await get(orderKey(oid));if(o&&o.userId===id)list.push('№'+oid+' · '+statusText[o.status]+(o.delivered?'':' · ожидает передачи мастеру'))}await send(id,list.length?list.join('\n'):'У вас пока нет заявок.',menu())}
+  else if(a==='orders'||t==='/start orders'){const list=[];for(const oid of [...new Set([...s.orders,...(await get('mini-user-orders/'+id)||[])])].slice(-10).reverse()){const o=await get(orderKey(oid));if(o&&o.userId===id)list.push('№'+oid+' · '+statusText[o.status]+(o.delivered?'':' · ожидает передачи мастеру'))}await send(id,list.length?list.join('\n'):'У вас пока нет заявок.',menu())}
   else if(a==='photos'&&s.draft){s.step='photo';await send(id,'Пришлите до 5 фотографий по одной. Когда закончите, нажмите «Готово».',kb([[btn('Готово','preview')],[btn('Отмена','menu')]]))}
   else if(a==='preview'&&s.draft){await preview(id,s)}
   else if(a.startsWith('confirm:')){
@@ -107,8 +111,18 @@ export function createBot({store,catalog,telegram,ownerCode,site,clock=now}){
   else await send(id,'Продолжите оформление или нажмите «Отмена».',back());
   s.lastUpdate=update;await save(key,s)
  }
+ async function indexMini(user,id){for(let i=0;i<8;i++){const key='mini-user-orders/'+user,r=await store.getWithMetadata(key,{type:'json'});const ids=new Set(r?.data||[]);if(ids.has(id))return;ids.add(id);const w=await store.setJSON(key,[...ids],r?{onlyIfMatch:r.etag}:{onlyIfNew:true});if(w.modified)return}throw Error('mini index contention')}
+ async function repairMini(o){await indexOrder(o.id);await indexMini(o.userId,o.id);if(!o.delivered)await pending(o.id,true)}
+ async function miniStatus(user,rid){const oid=miniId(user,rid);return orderLock(oid,async()=>{const o=await get(orderKey(oid));if(!o||o.userId!==user||o.requestId!==rid)return null;await repairMini(o);return receipt(o)})}
+ async function submitMini(x){const oid=miniId(x.user.id,x.requestId);return orderLock(oid,async()=>{
+  let o=await get(orderKey(oid));if(!o){await pending(oid,true);o={...draft('product',{first_name:x.user.name,username:x.user.username}),id:oid,userId:x.user.id,requestId:x.requestId,fingerprint:x.fingerprint,items:x.items,contact:x.contact,city:x.city,note:x.note,dimensions:x.dimensions,delivery:x.delivery,total:x.total,miniPhotos:x.miniPhotos,status:'new',created:clock(),delivered:false,photosSent:0,source:'mini-v6'};const r=await store.setJSON(orderKey(oid),o,{onlyIfNew:true});if(!r.modified)o=await get(orderKey(oid))}
+  if(o.userId!==x.user.id||o.requestId!==x.requestId||o.fingerprint!==x.fingerprint)throw Object.assign(Error('Эта операция уже сохранена. Проверьте её результат.'),{status:409});
+  await repairMini(o);
+  // The durable order and queue precede all delivery. Telegram failure is not a failed order.
+  await notify(o);return receipt(o)
+ })}
  function orderLock(id,fn){const prev=orderLocks.get(id)||Promise.resolve();const j=prev.catch(()=>{}).then(fn);orderLocks.set(id,j);j.finally(()=>{if(orderLocks.get(id)===j)orderLocks.delete(id)}).catch(()=>{});return j}
- async function deliver(id){return orderLock(id,async()=>{const o=await get(orderKey(id));if(!o)return false;if(o.delivered){await pending(id,false);return true}return notify(o)})}
+ async function deliver(id){return orderLock(id,async()=>{const o=await get(orderKey(id));if(!o)return false;if(o.source==='mini-v6')await repairMini(o);if(o.delivered){await pending(id,false);return true}return notify(o)})}
  let retrying=false;async function retry(){if(retrying)return;retrying=true;try{if(!await getOwner())return;let count=0;for(const id of (await get('pending')||[])){if(!await get(orderKey(id)))continue;await deliver(id);if(++count>=30)break}}finally{retrying=false}}
- return {retry,handle(u){const id=String(u.callback_query?.from?.id||u.message?.from?.id||'unknown');const prev=locks.get(id)||Promise.resolve();const job=prev.catch(()=>{}).then(()=>process(u));locks.set(id,job);job.finally(()=>{if(locks.get(id)===job)locks.delete(id)}).catch(()=>{});return job},notify};
+ return {retry,submitMini,miniStatus,handle(u){const id=String(u.callback_query?.from?.id||u.message?.from?.id||'unknown');const prev=locks.get(id)||Promise.resolve();const job=prev.catch(()=>{}).then(()=>process(u));locks.set(id,job);job.finally(()=>{if(locks.get(id)===job)locks.delete(id)}).catch(()=>{});return job},notify};
 }

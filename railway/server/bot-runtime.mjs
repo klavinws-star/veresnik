@@ -1,3 +1,4 @@
+import {createMiniCheckout} from './mini-checkout.mjs';
 import {timingSafeEqual,randomBytes} from 'node:crypto';
 import {createBot} from './bot-core.mjs';
 import seed from './seed.json' with {type:'json'};
@@ -5,7 +6,7 @@ import {base,getStore} from '../store.mjs';
 const token=process.env.BOT_TOKEN||'',secret=process.env.BOT_WEBHOOK_SECRET||'',ownerCode=process.env.BOT_OWNER_CODE||'';
 const enabled=/^\d{5,20}:[A-Za-z0-9_-]{30,}$/.test(token)&&/^[A-Za-z0-9_-]{32,256}$/.test(secret)&&ownerCode.length>=20;
 const safeEqual=(a,b)=>{const x=Buffer.from(String(a||'')),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
-async function telegram(method,args){const r=await fetch('https://api.telegram.org/bot'+token+'/'+method,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args),signal:AbortSignal.timeout(10000)});const result=await r.json();if(!r.ok||!result.ok)throw new Error('Telegram API '+method+' failed: '+r.status);return result.result}
+async function telegram(method,args){let body,headers={};if(Buffer.isBuffer(args.photo)){body=new FormData();for(const [k,v] of Object.entries(args)){if(k==='photo')body.append(k,new Blob([v],{type:'image/jpeg'}),'sketch.jpg');else body.append(k,String(v))}}else{body=JSON.stringify(args);headers={'Content-Type':'application/json'}}const r=await fetch('https://api.telegram.org/bot'+token+'/'+method,{method:'POST',headers,body,signal:AbortSignal.timeout(10000)});const result=await r.json();if(!r.ok||!result.ok)throw new Error('Telegram API '+method+' failed: '+r.status);return result.result}
 const store=getStore({name:'veresnik-bot-v1'});const catalog=async()=>((await getStore({name:'veresnik-catalog-v1'}).get('current',{type:'json'}))||seed).products;
 const bot=enabled?createBot({store,catalog,telegram,ownerCode,site:base}):null;let active=false;
 export async function botWebhook(req){
@@ -46,3 +47,7 @@ export async function botDraft(req,{ip}={}){
  return Response.json({url:'https://t.me/VeresnikShopBot?start=order_'+id},{headers:{'Cache-Control':'no-store'}});
  }catch{return new Response(null,{status:503})}
 }
+
+const miniRates=new Map();let miniMinute=-1,miniGlobal=0;
+function allowMini(user,ip){const minute=Math.floor(Date.now()/60000);if(minute!==miniMinute){miniRates.clear();miniGlobal=0;miniMinute=minute}const k='u:'+user,ik='i:'+(ip||'unknown'),n=miniRates.get(k)||0,m=miniRates.get(ik)||0;if(n>=20||m>=50||miniGlobal>=200)return false;miniRates.set(k,n+1);miniRates.set(ik,m+1);miniGlobal++;return true}
+export const miniCheckout=createMiniCheckout({token,site:base,catalog,bot,ready:async()=>active&&!!(await store.get('owner',{type:'json'})),allow:allowMini});
