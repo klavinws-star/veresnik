@@ -1,6 +1,6 @@
 import {verifyInitData} from './mini-checkout.mjs';
 import {statuses,transitions,orderId,checkedText,fail} from './workshop-rules.mjs';
-const summary=o=>({id:o.id,userId:o.userId,name:o.name,username:o.username,contact:o.contact,city:o.city,type:o.type,status:o.status,created:o.created,updated:o.updated,total:o.total,agreedPrice:o.agreedPrice??null,dueDate:o.dueDate||'',items:(o.items||[]).map(({id,title,qty,price,subtotal})=>({id,title,qty,price,subtotal})),delivered:!!o.delivered,removed:!!o.masterArchived});
+const summary=o=>({id:o.id,userId:o.userId,source:o.source==='whatsapp'?'whatsapp':'telegram',name:o.name,username:o.username,contact:o.contact,city:o.city,type:o.type,status:o.status,created:o.created,updated:o.updated,total:o.total,agreedPrice:o.agreedPrice??null,dueDate:o.dueDate||'',items:(o.items||[]).map(({id,title,qty,price,subtotal})=>({id,title,qty,price,subtotal})),delivered:!!o.delivered,removed:!!o.masterArchived});
 const detail=o=>({...summary(o),note:o.note||'',dimensions:o.dimensions||'',delivery:o.delivery||'',masterNote:o.masterNote||'',version:o.workshopVersion||0,photos:(o.photos?.length||0)+(o.miniPhotos?.length||0),next:transitions[o.status]||[]});
 const norm=v=>String(v||'').toLowerCase().replaceAll('ё','е').trim();
 export function createMiniWorkshop({store,token,site,bot,allow,downloadPhoto,clock=()=>Date.now()}){
@@ -25,11 +25,11 @@ export function createMiniWorkshop({store,token,site,bot,allow,downloadPhoto,clo
  const counts=Object.fromEntries(Object.keys(statuses).map(k=>[k,rows.filter(o=>!o.masterArchived&&o.status===k).length]));
  const common={counts,batch,total:ids.length,more:start+size<ids.length};
  await owner();
- if(b.action==='clients'){const clients=new Map();for(const o of rows){if(o.masterArchived||!/^\d+$/.test(o.userId||'')||!match(o))continue;if(!clients.has(o.userId))clients.set(o.userId,{id:o.userId,name:o.name,username:o.username,contact:o.contact,city:o.city,count:0});clients.get(o.userId).count++}return response({...common,clients:[...clients.values()]})}
+ if(b.action==='clients'){const clients=new Map();for(const o of rows){if(o.masterArchived||!/^(?:wa:)?\d{1,20}$/.test(o.userId||'')||!match(o))continue;if(!clients.has(o.userId))clients.set(o.userId,{id:o.userId,source:o.source==='whatsapp'?'whatsapp':'telegram',name:o.name,username:o.username,contact:o.contact,city:o.city,count:0});clients.get(o.userId).count++}return response({...common,clients:[...clients.values()]})}
  return response({...common,orders:rows.filter(o=>match(o)&&(filter==='trash'?o.masterArchived:!o.masterArchived)&&(filter==='trash'||filter==='all'||(filter==='active'?!['done','cancelled','new'].includes(o.status):filter==='open'?!['done','cancelled'].includes(o.status):filter==='closed'?['done','cancelled'].includes(o.status):o.status===filter))).map(summary)})
  }
  if(b.action==='client'||b.action==='clientNote'){
- if(typeof b.id!=='string'||!/^\d{1,20}$/.test(b.id))throw fail(400,'Некорректный клиент.');
+ if(typeof b.id!=='string'||!/^(?:wa:)?\d{1,20}$/.test(b.id))throw fail(400,'Некорректный клиент.');
  const [old,mini,index]=await Promise.all([get('user/'+b.id),get('mini-user-orders/'+b.id),get('order-index')]);
  const own=new Set([...(old?.orders||[]),...(mini||[])]);const ids=[...new Set([...(index||[]).filter(x=>own.has(x)),...own])].reverse();
  const page=b.page??0;if(!Number.isSafeInteger(page)||page<0||page>10000)throw fail(400,'Некорректная страница.');
