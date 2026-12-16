@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {createBot} from '../server/bot-core.mjs';
+const db=new Map([['owner',{id:'100'}]]),calls=[];let n=0,failPhoto=false;
+const store={async get(k){return structuredClone(db.get(k)||null)},async setJSON(k,v){db.set(k,structuredClone(v));return {modified:true}}};
+const bot=createBot({store,site:'https://example.test',welcomePhoto:'/assets/bot-welcome.jpg',catalog:async()=>[],telegram:async(method,args)=>{calls.push({method,...args});if(failPhoto&&method==='sendPhoto')throw Error('photo unavailable');return {message_id:calls.length}}});
+const msg=(id,t)=>bot.handle({update_id:++n,message:{from:{id,first_name:'Test'},chat:{id,type:'private'},text:t}});
+const click=(id,a,photo=false)=>bot.handle({update_id:++n,callback_query:{id:'q'+n,from:{id,first_name:'Test'},data:a,message:{chat:{id,type:'private'},message_id:42,...photo?{photo:[{}]}:{text:'menu'}}}});
+const buttons=c=>c.reply_markup?.inline_keyboard.flat()||[];
+await msg(200,'/start');let c=calls.at(-1);assert.equal(c.method,'sendPhoto');assert.equal(c.photo,'https://example.test/assets/bot-welcome.jpg');assert(c.caption.includes('Изделия с характером'));assert(!buttons(c).some(x=>x.callback_data==='master:home'));
+await msg(100,'/start');c=calls.at(-1);assert.equal(c.method,'sendMessage');assert.equal(buttons(c).length,2);
+await click(100,'buyer:home');c=calls.findLast(x=>x.method==='sendPhoto');assert.equal(buttons(c)[0].callback_data,'master:home');assert.equal(db.get('user/100').buyerMode,true);
+await click(100,'master:home',true);c=calls.findLast(x=>x.method==='sendMessage');assert.equal(buttons(c).length,2);assert(buttons(c)[0].web_app.url.endsWith('/workshop.html'));assert.equal(db.get('user/100').buyerMode,false);
+await click(200,'master:home');assert(!buttons(calls.at(-1)).some(x=>x.web_app?.url.endsWith('/workshop.html')));
+failPhoto=true;await msg(200,'/start');assert.equal(calls.at(-1).method,'sendMessage');assert(buttons(calls.at(-1)).length>0);console.log('PASS: welcome photo with inline menu, owner-only prominent return, role switch, forged callback protection, text fallback');

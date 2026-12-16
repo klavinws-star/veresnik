@@ -10,7 +10,7 @@ const enabled=/^\d{5,20}:[A-Za-z0-9_-]{30,}$/.test(token)&&/^[A-Za-z0-9_-]{32,25
 const safeEqual=(a,b)=>{const x=Buffer.from(String(a||'')),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
 async function telegram(method,args){let body,headers={};if(Buffer.isBuffer(args.photo)){body=new FormData();for(const [k,v] of Object.entries(args)){if(k==='photo')body.append(k,new Blob([v],{type:'image/jpeg'}),'sketch.jpg');else body.append(k,String(v))}}else{body=JSON.stringify(args);headers={'Content-Type':'application/json'}}const r=await fetch('https://api.telegram.org/bot'+token+'/'+method,{method:'POST',headers,body,signal:AbortSignal.timeout(10000)});const result=await r.json();if(!r.ok||!result.ok)throw Object.assign(new Error('Telegram API '+method+' failed: '+r.status),{code:/message is not modified/i.test(result.description||'')?'NOT_MODIFIED':'TELEGRAM_ERROR'});return result.result}
 const store=getStore({name:'veresnik-bot-v1'});const catalog=async()=>((await getStore({name:'veresnik-catalog-v1'}).get('current',{type:'json',fresh:true}))||seed).products;
-const bot=enabled?createBot({store,catalog,telegram,ownerCode,site:base}):null;let active=false;
+const bot=enabled?createBot({store,catalog,telegram,ownerCode,site:base,welcomePhoto:'/assets/bot-welcome.jpg'}):null;let active=false;
 export async function botWebhook(req){
  if(!bot)return new Response(null,{status:404});
  if(req.method!=='POST')return new Response(null,{status:405});
