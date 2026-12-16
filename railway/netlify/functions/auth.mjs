@@ -1,9 +1,10 @@
+import {editorAccess} from '../../server/editor-access-live.mjs';
 import {getStore} from '../../store.mjs';
 import {createHash} from 'node:crypto';
 import {authenticated,sameOrigin,verifyPassword,session,json,fail,body} from '../../server/core.mjs';
 export default async(req,context)=>{try{
  const configured=!!process.env.VERESNIK_PASSWORD_HASH&&process.env.VERESNIK_SESSION_SECRET?.length>=32;
- if(req.method==='GET')return json({configured,authenticated:configured&&authenticated(req)});
+ if(req.method==='GET'){if(req.headers.has('x-veresnik-telegram'))return json({configured:true,authenticated:await editorAccess.authorized(req)});return json({configured,authenticated:configured&&authenticated(req)})}
  if(!sameOrigin(req))return fail('Недопустимый источник запроса.',403);
  const secure=new URL(req.url).protocol==='https:'?'; Secure':'';
  if(req.method==='DELETE')return json({ok:true},200,{'Set-Cookie':'veresnik_admin=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'+secure});

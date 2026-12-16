@@ -1,3 +1,4 @@
+import {masterPage} from './server/master-page.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,7 +22,7 @@ const server=http.createServer(async(req,res)=>{
   const url=new URL(req.url,base);
   if(url.origin!==base)return stop(400);
   let p=decodeURIComponent(url.pathname);
-  if(p==='/mini-shop.html'||p==='/workshop.html'){res.removeHeader('X-Frame-Options');res.setHeader('Content-Security-Policy', 'frame-ancestors https://web.telegram.org https://*.telegram.org; object-src '+String.fromCharCode(39)+'none'+String.fromCharCode(39));}
+  if(p==='/mini-shop.html'||p==='/workshop.html'||p==='/master-catalog.html'){res.removeHeader('X-Frame-Options');res.setHeader('Content-Security-Policy', 'frame-ancestors https://web.telegram.org https://*.telegram.org; object-src '+String.fromCharCode(39)+'none'+String.fromCharCode(39));}
   if(p==='/healthz')return stop(200);
   const fn=routes.get(p)||(p.startsWith('/media/')?media:null);
   if(fn){
@@ -35,6 +36,10 @@ const server=http.createServer(async(req,res)=>{
    return;
   }
   if(!['GET','HEAD'].includes(req.method))return stop(405);
+  if(p==='/master-catalog.html'){
+   const markup=masterPage(fs.readFileSync(path.join(root,'index.html'),'utf8'));
+   res.setHeader('Content-Type','text/html; charset=utf-8');res.setHeader('Cache-Control','no-store');return res.end(req.method==='HEAD'?undefined:markup)
+  }
   if(p==='/')p='/index.html';
   if(p==='/robots.txt'){res.setHeader('Content-Type','text/plain');return res.end('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: '+base+'/sitemap.xml\n')}
   if(p==='/sitemap.xml'){res.setHeader('Content-Type','application/xml');return res.end('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+base+'/</loc></url></urlset>')}
