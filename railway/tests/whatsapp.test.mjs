@@ -44,4 +44,13 @@ const dr=await wa.draft(draftReq({items:[{id:'rabbit',qty:3}],note:'Подаро
 const code=new URL((await dr.json()).url).searchParams.get('text');await handle(message(code));const handoff=confirm();await handle(message(code,other));assert(sent.at(-1).text.body.includes('устарела'));await handle(click(handoff));assert.equal((await store.get('order-index')).length,2);
 await handle(message('3'));await handle(message('Нужна фигурка'));await handle({id:'photo-1',type:'image',from:customer,image:{id:'123'}});await handle(click(confirm()));ids=await store.get('order-index');order=await store.get('order/'+ids.at(-1));assert.equal(order.type,'custom');assert.equal(order.miniPhotos.length,1);
 assert.equal((await store.get('order-index')).length,3);
-console.log('PASS: signed webhook, repeated event, catalog/photo, changed quote, stale confirmation, durable order retry, customer isolation, website claim, custom photo');
+const token='test-bot-token',authDate=Math.floor(Date.now()/1000);
+function auth(id){const p=new URLSearchParams({auth_date:String(authDate),user:JSON.stringify({id:Number(id),first_name:'Test'})});const data=[...p].sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>k+'='+v).join('\n');p.set('hash',createHmac('sha256',createHmac('sha256','WebAppData').update(token).digest()).update(data).digest('hex'));return p.toString()}
+const workshop=createMiniWorkshop({store,token,site,bot,allow:()=>true,downloadPhoto:async()=>null});
+const workshopReq=(action,fields={},actor=owner)=>workshop(new Request(site+'/api/telegram/workshop',{method:'POST',headers:{origin:site},body:JSON.stringify({action,initData:auth(actor),...fields})}));
+const list=await workshopReq('list');assert.equal(list.status,200);assert((await list.json()).orders.every(o=>o.source==='whatsapp'));
+const clients=await workshopReq('clients');assert.equal(clients.status,200);assert((await clients.json()).clients.some(c=>c.id==='wa:'+customer));
+const history=await workshopReq('client',{id:'wa:'+customer});assert.equal(history.status,200);assert.equal((await history.json()).orders.length,3);
+const detail=await workshopReq('detail',{id:order.id});assert.equal(detail.status,200);assert.equal((await detail.json()).order.photos,1);
+assert.equal((await workshopReq('detail',{id:order.id},'999')).status,403);
+console.log('PASS: signed webhook, duplicate, catalog/photo, stale confirmation, durable order retry, customer isolation, website claim, custom photo, unified workshop clients and access control');
