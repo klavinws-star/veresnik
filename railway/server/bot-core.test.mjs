@@ -5,7 +5,7 @@ const store={async get(k){return structuredClone(records.get(k)?.data??null)},as
 let sent=[],failDelivery=false,n=0;
 const telegram=async(method,args)=>{if(failDelivery&&String(args.chat_id)==='100')throw Error('test failure');sent.push({method,...args});return {message_id:sent.length}};
 const code='test-owner-code-not-production';
-const config={store,catalog:async()=>[{id:'rabbit',title:'Заяц',price:2000,photos:[]},{id:'hidden',title:'Скрыто',hidden:true}],telegram,ownerCode:code,site:'https://example.com'};
+const config={store,catalog:async()=>[{id:'rabbit',title:'Заяц',price:2000,purposes:'gift',availability:'order',photos:['rabbit.jpg']},{id:'hidden',title:'Скрыто',hidden:true}],telegram,ownerCode:code,site:'https://example.com'};
 let bot=createBot(config);
 const from=id=>({id,first_name:'Тест',username:'tester_'+id});
 const message=(id,text,extra={})=>({update_id:++n,message:{chat:{id,type:'private'},from:from(id),text,...extra}});
@@ -25,13 +25,13 @@ assert.equal(sent.filter(m=>m.chat_id==='100'&&m.method==='sendMessage'&&m.text?
 await click(300,'status:'+oid+':accepted');assert.equal((await store.get('order/'+oid)).status,'new');
 await click(100,'status:'+oid+':accepted');await click(100,'status:'+oid+':working');await click(100,'status:'+oid+':done');assert.equal((await store.get('order/'+oid)).status,'done');
 await click(200,'orders');assert(sent.at(-1).text.includes('Выполнена'));
-await click(200,'custom');await say(200,'Эскиз');await say(200,'Город');await say(200,'Telegram');oid=(await store.get('user/200')).draft.id;
+await click(200,'custom');await say(200,'Эскиз');assert.equal((await store.get('user/200')).step,'preview');oid=(await store.get('user/200')).draft.id;
 failDelivery=true;await click(200,'confirm:'+oid);assert.equal((await store.get('order/'+oid)).delivered,false);assert((await store.get('pending')).includes(oid));
 bot=createBot(config);failDelivery=false;await bot.retry();assert.equal((await store.get('order/'+oid)).delivered,true);assert(!(await store.get('pending')).includes(oid));
 await click(200,'question');await say(200,'Когда готово?');await click(200,'menu');assert.equal((await store.get('user/200')).draft,null);
 console.log('PASS: pairing, hidden items, quantity validation, order, photo, duplicate, owner authorization, status, restart retry, cancellation');
 
-const draftCode='0123456789abcdef0123456789abcdef';await store.setJSON('draft/'+draftCode,{items:[{id:'rabbit',qty:3}],expires:Date.now()+10000});await say(200,'/start order_'+draftCode);assert.equal((await store.get('user/200')).draft.items[0].qty,3);await say(300,'/start order_'+draftCode);assert.equal((await store.get('user/300')).draft,null);await say(200,'Без изменений');await say(200,'Томск');await say(200,'Telegram');await click(200,'confirm:'+draftCode.slice(0,16));await say(200,'/start order_'+draftCode);assert.equal((await store.get('user/200')).draft,null);assert.equal((await store.get('order/'+draftCode.slice(0,16))).items[0].qty,3);console.log('PASS: website draft claim, ownership and repeat start');
+const draftCode='0123456789abcdef0123456789abcdef';await store.setJSON('draft/'+draftCode,{items:[{id:'rabbit',qty:3}],expires:Date.now()+10000});await say(200,'/start order_'+draftCode);assert.equal((await store.get('user/200')).draft.items[0].qty,3);await say(300,'/start order_'+draftCode);assert.equal((await store.get('user/300')).draft,null);assert.equal((await store.get('user/200')).step,'preview');await click(200,'confirm:'+draftCode.slice(0,16));await say(200,'/start order_'+draftCode);assert.equal((await store.get('user/200')).draft,null);assert.equal((await store.get('order/'+draftCode.slice(0,16))).items[0].qty,3);console.log('PASS: website draft claim, ownership and repeat start');
 
 await click(100,'admin:orders');assert(sent.at(-1).reply_markup.inline_keyboard.some(r=>r[0].callback_data.startsWith('admin:view:')));
 await click(300,'admin:transfer:confirm');assert.equal((await store.get('owner')).transfer,undefined);
@@ -46,3 +46,5 @@ await click(100,'status:'+draftCode.slice(0,16)+':accepted');assert.equal((await
 await click(300,'status:'+draftCode.slice(0,16)+':accepted');assert.equal((await store.get('order/'+draftCode.slice(0,16))).status,'accepted');
 await click(300,'admin:orders');assert(sent.at(-1).reply_markup.inline_keyboard.some(r=>r[0].callback_data==='admin:view:'+draftCode.slice(0,16)));
 console.log('PASS: owner dashboard, cancellable single-use transfer, revoked permissions, preserved orders');
+
+await say(200,'/menu');await click(200,'categories');await click(200,'browse:gift:0');const card=sent.at(-1);assert.equal(card.method,'sendPhoto');assert.equal(card.photo,'https://example.com/assets/rabbit.jpg');assert(card.caption.includes('2000'));assert(card.reply_markup.inline_keyboard[0][0].callback_data==='quick:rabbit');await click(200,'quick:rabbit');let quick=(await store.get('user/200')).draft;assert.equal(quick.items[0].qty,1);assert.equal(quick.contact,'Telegram');assert.equal((await store.get('user/200')).step,'preview');await click(200,'confirm:'+quick.id);assert.equal((await store.get('order/'+quick.id)).delivered,true);await click(200,'quick:rabbit');await click(200,'details');await say(200,'3');await say(200,'Пожелания');await click(200,'skipcity');await click(200,'tgcontact');assert.equal((await store.get('user/200')).step,'preview');assert.equal((await store.get('user/200')).draft.items[0].qty,3);console.log('PASS: visual product card, quick checkout, optional details, category filter, website preview');
