@@ -2,7 +2,7 @@
 (()=>{
  let contacts={telegram:'',max:''},contactRevision=null;
  function validLink(value,host){try{const u=new URL(value);return u.protocol==='https:'&&u.hostname===host&&u.pathname.length>1?u.href:'';}catch{return '';}}
- function contactLinks(){const message=$('#orderText').value;$('#sendWhatsApp').href='https://wa.me/79511788946?text='+encodeURIComponent(message);const tg=validLink(contacts.telegram,'t.me'),max=validLink(contacts.max,'max.ru');$('#sendTelegram').hidden=!tg;$('#sendMax').hidden=!max;if(tg){const u=new URL(tg);u.searchParams.set('text',message);$('#sendTelegram').href=u.href;}if(max)$('#sendMax').href=max;}
+ function contactLinks(){const message=$('#orderText').value;$('#sendWhatsApp').href='https://wa.me/79511788946?text='+encodeURIComponent(message);const tg=validLink(contacts.telegram,'t.me'),max=validLink(contacts.max,'max.ru');const footerTelegram=document.getElementById('footerTelegram');if(footerTelegram)footerTelegram.href=tg||'https://t.me/+79511788946';$('#sendTelegram').hidden=!tg;$('#sendMax').hidden=!max;if(tg){const u=new URL(tg);u.searchParams.set('text',message);$('#sendTelegram').href=u.href;}if(max)$('#sendMax').href=max;}
  $('#prepareOrder').addEventListener('click',contactLinks);$('#orderText').addEventListener('input',contactLinks);
  const editor=$('#workshopEditor');editor.dataset.screen='list';
  editor.querySelector('.editor-note').insertAdjacentHTML('afterend','<div class="editor-screen-tabs"><button type="button" data-editor-screen="list" aria-pressed="true">Мои работы</button><button type="button" data-editor-screen="edit" aria-pressed="false">Редактировать</button></div>');

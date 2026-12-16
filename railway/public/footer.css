@@ -38,3 +38,21 @@
 .veres-footer a:focus-visible,.veres-footer button:focus-visible{outline:2px solid #e6bf83;outline-offset:4px}
 @media(max-width:1120px){.vf-top{grid-template-columns:1.25fr .8fr .9fr;gap:28px}.vf-contact{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:15px 25px;padding-top:18px;border-top:1px solid #a78a5530}.vf-contact h2,.vf-contact .vf-phone,.vf-place{margin:0}}
 @media(max-width:700px){.veres-footer .vf-inner{padding-top:34px;padding-bottom:112px}.vf-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 18px;padding-bottom:25px}.vf-brand{grid-column:1/-1}.vf-motto{font-size:29px;margin-top:16px}.vf-note{max-width:350px}.vf-top h2{margin:0 0 10px}.vf-nav a{font-size:12px;padding:10px 0}.vf-contact{display:block;padding-top:20px}.vf-contact .vf-phone{margin:12px 0 14px}.vf-place{margin:16px 0 0}.vf-bottom{grid-template-columns:minmax(0,1fr) auto;gap:17px 12px}.vf-legal{grid-column:1/-1;font-size:11px}.vf-creator{min-width:0;justify-self:start;gap:8px;padding:8px 10px}.vf-creator strong{white-space:normal}.vf-creator>svg{margin-left:0}.vf-up{width:39px;height:39px}}
+
+/* Refined editorial credit and messenger links. */
+.vf-contact .vf-phone{font:500 19px/1.4 Manrope,Arial,sans-serif;letter-spacing:.1px;margin-bottom:17px}
+.vf-social{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.vf-contact .vf-messenger{display:inline-flex;align-items:center;gap:8px;padding:9px 0;color:#e4dfd0;font-weight:600;font-size:13px}
+.vf-messenger svg{width:19px;height:19px;color:#d7b47e}
+.vf-messenger:hover svg{color:#f2d7aa}
+.vf-bottom{gap:24px}
+.vf-creator{border:0;border-radius:0;background:none;padding:4px 0;gap:13px;align-items:center}
+.vf-creator:hover{background:none}
+.vf-creator img{width:62px;height:40px;border-radius:0;object-fit:contain}
+.vf-creator span{gap:3px}
+.vf-creator small{font-size:10px;letter-spacing:.5px;color:#adb8a6}
+.vf-creator strong{font-size:13px;font-weight:600;color:#e8d4b0}
+.vf-creator>svg{margin-left:4px}
+.vf-creator:hover strong{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1120px) and (min-width:701px){.vf-contact .vf-phone{margin:0}}
+@media(max-width:700px){.vf-contact .vf-phone{font-size:18px;margin:12px 0 6px}.vf-social{gap:18px}.vf-creator{padding:4px 0;gap:9px}.vf-creator img{width:50px;height:34px}.vf-creator strong{font-size:12px}.vf-creator>svg{margin-left:0}}
