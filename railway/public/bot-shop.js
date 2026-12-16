@@ -4,7 +4,7 @@
  if(!button)return;
  let ready=false;try{ready=(await (await fetch('/api/telegram/draft',{cache:'no-store'})).json()).ready===true}catch{}
  if(!ready)return;
- if(footer){footer.href='https://t.me/VeresnikShopBot';footer.title='Вересник Shop — оформить заявку';new MutationObserver(()=>{if(footer.href!=='https://t.me/VeresnikShopBot')footer.href='https://t.me/VeresnikShopBot'}).observe(footer,{attributes:true,attributeFilter:['href']})}
+ if(footer){footer.href='https://t.me/VeresnikShopBot';footer.title='Вересник · Мастерская — оформить заявку';new MutationObserver(()=>{if(footer.href!=='https://t.me/VeresnikShopBot')footer.href='https://t.me/VeresnikShopBot'}).observe(footer,{attributes:true,attributeFilter:['href']})}
  button.hidden=false;
  button.addEventListener('click',async e=>{
   e.preventDefault();if(button.dataset.busy)return;
