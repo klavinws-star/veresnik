@@ -1,6 +1,6 @@
 import {verifyInitData} from './mini-checkout.mjs';
 import {statuses,transitions,orderId,checkedText,fail} from './workshop-rules.mjs';
-const summary=o=>({id:o.id,userId:o.userId,name:o.name,username:o.username,contact:o.contact,city:o.city,type:o.type,status:o.status,created:o.created,updated:o.updated,total:o.total,agreedPrice:o.agreedPrice??null,dueDate:o.dueDate||'',items:(o.items||[]).map(({id,title,qty,price,subtotal})=>({id,title,qty,price,subtotal})),delivered:!!o.delivered});
+const summary=o=>({id:o.id,userId:o.userId,name:o.name,username:o.username,contact:o.contact,city:o.city,type:o.type,status:o.status,created:o.created,updated:o.updated,total:o.total,agreedPrice:o.agreedPrice??null,dueDate:o.dueDate||'',items:(o.items||[]).map(({id,title,qty,price,subtotal})=>({id,title,qty,price,subtotal})),delivered:!!o.delivered,removed:!!o.masterArchived});
 const detail=o=>({...summary(o),note:o.note||'',dimensions:o.dimensions||'',delivery:o.delivery||'',masterNote:o.masterNote||'',version:o.workshopVersion||0,photos:(o.photos?.length||0)+(o.miniPhotos?.length||0),next:transitions[o.status]||[]});
 const norm=v=>String(v||'').toLowerCase().replaceAll('ё','е').trim();
 export function createMiniWorkshop({store,token,site,bot,allow,downloadPhoto,clock=()=>Date.now()}){
@@ -21,12 +21,12 @@ export function createMiniWorkshop({store,token,site,bot,allow,downloadPhoto,clo
  const size=60,start=batch*size,rows=[];
  for(let i=start;i<Math.min(start+size,ids.length);i+=10)rows.push(...(await Promise.all(ids.slice(i,Math.min(i+10,start+size)).map(id=>get('order/'+id)))).filter(Boolean));
  const q=norm(checkedText(b.query??'',150)),match=o=>!q||norm([o.id,o.name,o.username,o.contact,o.city,...(o.items||[]).map(x=>x.title)].join(' ')).includes(q);
- const filter=b.filter??'all';if(!['all','active','open','closed',...Object.keys(statuses)].includes(filter))throw fail(400,'Неизвестный фильтр.');
- const counts=Object.fromEntries(Object.keys(statuses).map(k=>[k,rows.filter(o=>o.status===k).length]));
+ const filter=b.filter??'all';if(!['all','active','open','closed','trash',...Object.keys(statuses)].includes(filter))throw fail(400,'Неизвестный фильтр.');
+ const counts=Object.fromEntries(Object.keys(statuses).map(k=>[k,rows.filter(o=>!o.masterArchived&&o.status===k).length]));
  const common={counts,batch,total:ids.length,more:start+size<ids.length};
  await owner();
- if(b.action==='clients'){const clients=new Map();for(const o of rows){if(!/^\d+$/.test(o.userId||'')||!match(o))continue;if(!clients.has(o.userId))clients.set(o.userId,{id:o.userId,name:o.name,username:o.username,contact:o.contact,city:o.city,count:0});clients.get(o.userId).count++}return response({...common,clients:[...clients.values()]})}
- return response({...common,orders:rows.filter(o=>match(o)&&(filter==='all'||(filter==='active'?!['done','cancelled','new'].includes(o.status):filter==='open'?!['done','cancelled'].includes(o.status):filter==='closed'?['done','cancelled'].includes(o.status):o.status===filter))).map(summary)})
+ if(b.action==='clients'){const clients=new Map();for(const o of rows){if(o.masterArchived||!/^\d+$/.test(o.userId||'')||!match(o))continue;if(!clients.has(o.userId))clients.set(o.userId,{id:o.userId,name:o.name,username:o.username,contact:o.contact,city:o.city,count:0});clients.get(o.userId).count++}return response({...common,clients:[...clients.values()]})}
+ return response({...common,orders:rows.filter(o=>match(o)&&(filter==='trash'?o.masterArchived:!o.masterArchived)&&(filter==='trash'||filter==='all'||(filter==='active'?!['done','cancelled','new'].includes(o.status):filter==='open'?!['done','cancelled'].includes(o.status):filter==='closed'?['done','cancelled'].includes(o.status):o.status===filter))).map(summary)})
  }
  if(b.action==='client'||b.action==='clientNote'){
  if(typeof b.id!=='string'||!/^\d{1,20}$/.test(b.id))throw fail(400,'Некорректный клиент.');
