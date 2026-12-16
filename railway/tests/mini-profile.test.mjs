@@ -26,3 +26,17 @@ const sent=[];const bot=createBot({store,catalog,ownerCode:'fixture',site,telegr
 await bot.handle({update_id:1,message:{from:{id:200,first_name:'Test'},chat:{id:200,type:'private'},text:'/start ask_'+oid}});assert.equal((await store.get('user/200')).draft.relatedOrder,oid);
 await bot.handle({update_id:2,message:{from:{id:300,first_name:'Test'},chat:{id:300,type:'private'},text:'/start ask_'+oid}});assert.equal(sent.at(-1).text,'Заявка недоступна.');
 console.log('PASS: signature, origin, expiry, account isolation, CAS concurrency, validation, hidden products, private order history, current-price reorder, contextual question ownership');
+
+await store.setJSON('owner',{id:'100'});
+const customerApi=createMiniProfile({store,token,site,catalog,bot,allow:()=>true,clock:()=>now});
+async function customerCall(action,b={},id=200){const r=await customerApi(new Request(site+'/api/telegram/profile',{method:'POST',headers:{origin:site},body:JSON.stringify({action,initData:sign(id),...b})}));return {status:r.status,data:await r.json()}}
+assert.equal((await customerCall('cancel',{id:oid})).status,409);
+await store.setJSON('order/'+oid,{...order,status:'new',delivered:true});
+assert.equal((await customerCall('cancel',{id:oid},300)).status,404);
+assert.equal((await customerCall('cancel',{id:oid})).data.order.status,'cancelled');
+assert.equal((await customerCall('archive',{id:oid})).data.order.archived,true);
+assert.equal((await customerCall('orders')).data.orders.length,0);
+assert.equal((await customerCall('orders',{archived:true})).data.orders[0].id,oid);
+assert.equal((await customerCall('restore',{id:oid})).data.order.archived,false);
+assert.equal((await customerCall('orders')).data.orders.length,1);
+console.log('PASS: profile cancel, archive, restore and private history separation');

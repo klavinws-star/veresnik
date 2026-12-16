@@ -43,9 +43,9 @@ export async function botDraft(req,{ip}={}){
  if(!allow(ip||'unknown'))return new Response(null,{status:429});
  try{
  const raw=await req.text();if(raw.length>4096)return new Response(null,{status:413});
- const {items}=JSON.parse(raw);if(!Array.isArray(items)||items.length<1||items.length>16)return new Response(null,{status:400});
- const ids=new Set(),list=await catalog();for(const x of items){if(!x||typeof x.id!=='string'||ids.has(x.id)||!Number.isInteger(x.qty)||x.qty<1||x.qty>99||!list.some(p=>p.id===x.id&&!p.hidden))return new Response(null,{status:400});ids.add(x.id)}
- const id=randomBytes(16).toString('hex');await store.setJSON('draft/'+id,{items:items.map(({id,qty})=>({id,qty})),expires:Date.now()+30*60000},{onlyIfNew:true});
+ const {items,note=''}=JSON.parse(raw);if(typeof note!=='string'||note.length>1000||!Array.isArray(items)||(!items.length&&!note.trim())||items.length>16)return new Response(null,{status:400});
+ const ids=new Set(),list=await catalog();for(const x of items){if(!x||typeof x.id!=='string'||ids.has(x.id)||!Number.isInteger(x.qty)||x.qty<1||x.qty>99||!list.some(p=>p.id===x.id&&!p.hidden&&p.id!=='any-idea'))return new Response(null,{status:400});ids.add(x.id)}
+ const id=randomBytes(16).toString('hex');await store.setJSON('draft/'+id,{items:items.map(({id,qty})=>({id,qty})),note:note.trim(),expires:Date.now()+30*60000},{onlyIfNew:true});
  return Response.json({url:'https://t.me/VeresnikShopBot?start=order_'+id},{headers:{'Cache-Control':'no-store'}});
  }catch{return new Response(null,{status:503})}
 }
@@ -54,7 +54,7 @@ const miniRates=new Map();let miniMinute=-1,miniGlobal=0;
 function allowMini(user,ip){const minute=Math.floor(Date.now()/60000);if(minute!==miniMinute){miniRates.clear();miniGlobal=0;miniMinute=minute}const k='u:'+user,ik='i:'+(ip||'unknown'),n=miniRates.get(k)||0,m=miniRates.get(ik)||0;if(n>=20||m>=50||miniGlobal>=200)return false;miniRates.set(k,n+1);miniRates.set(ik,m+1);miniGlobal++;return true}
 export const miniCheckout=createMiniCheckout({token,site:base,catalog,bot,ready:async()=>active&&!!(await store.get('owner',{type:'json'})),allow:allowMini});
 
-export const miniProfile=createMiniProfile({store,token,site:base,catalog,allow:allowMini});
+export const miniProfile=createMiniProfile({store,token,site:base,catalog,allow:allowMini,bot});
 
 async function downloadPhoto(fileId){
  const f=await telegram('getFile',{file_id:fileId});

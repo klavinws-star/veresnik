@@ -10,9 +10,9 @@ function selection(v,list){
 }
 const string=(v,n)=>String(v??'').slice(0,n);
 function orderView(o){
- return {id:o.id,type:o.type,status:o.status,created:o.created,updated:o.updated,delivered:!!o.delivered,total:string(o.total,200),agreedPrice:o.agreedPrice??null,dueDate:string(o.dueDate,10),items:(o.items||[]).slice(0,16).map(x=>({id:string(x.id,80),title:string(x.title,150),qty:x.qty,price:string(x.price,100),subtotal:string(x.subtotal,100)})),note:string(o.note,2000),dimensions:string(o.dimensions,300),delivery:o.delivery||'',photos:(o.photos?.length||0)+(o.miniPhotos?.length||0)};
+ return {id:o.id,type:o.type,status:o.status,created:o.created,updated:o.updated,delivered:!!o.delivered,archived:!!o.customerArchived,total:string(o.total,200),agreedPrice:o.agreedPrice??null,dueDate:string(o.dueDate,10),items:(o.items||[]).slice(0,16).map(x=>({id:string(x.id,80),title:string(x.title,150),qty:x.qty,price:string(x.price,100),subtotal:string(x.subtotal,100)})),note:string(o.note,2000),dimensions:string(o.dimensions,300),delivery:o.delivery||'',photos:(o.photos?.length||0)+(o.miniPhotos?.length||0)};
 }
-export function createMiniProfile({store,token,site,catalog,allow,clock=()=>Date.now()}){
+export function createMiniProfile({store,token,site,catalog,allow,bot,clock=()=>Date.now()}){
  const response=(obj,status=200)=>Response.json(obj,{status,headers:{'Cache-Control':'no-store'}});
  return async(req,{ip}={})=>{
  if(req.method!=='POST')return response({error:'Метод недоступен.'},405);
@@ -38,10 +38,10 @@ export function createMiniProfile({store,token,site,catalog,allow,clock=()=>Date
  const [user,mini,index]=await Promise.all([store.get('user/'+u.id,{type:'json'}),store.get('mini-user-orders/'+u.id,{type:'json'}),store.get('order-index',{type:'json'})]);
  const own=new Set([...(user?.orders||[]),...(mini||[])]);const ordered=(index||[]).filter(id=>own.has(id));const seen=new Set(ordered);const ids=[...new Set([...own].filter(id=>!seen.has(id)).concat(ordered))].reverse();
  const page=Number(b.page??0);if(!Number.isSafeInteger(page)||page<0||page>10000)throw fail(400,'Некорректная страница.');
- const pages=Math.max(1,Math.ceil(ids.length/8)),p=Math.min(page,pages-1);
- const rows=await Promise.all(ids.slice(p*8,p*8+8).map(id=>store.get('order/'+id,{type:'json'})));
- return response({orders:rows.filter(o=>o&&o.userId===u.id).map(orderView),page:p,pages});
+ const rows=[];for(let i=0;i<ids.length;i+=12){const batch=await Promise.all(ids.slice(i,i+12).map(id=>store.get('order/'+id,{type:'json'})));rows.push(...batch.filter(o=>o&&o.userId===u.id&&!!o.customerArchived===(b.archived===true)))}
+ const pages=Math.max(1,Math.ceil(rows.length/8)),p=Math.min(page,pages-1);return response({orders:rows.slice(p*8,p*8+8).map(orderView),page:p,pages});
  }
+ if(['cancel','archive','restore'].includes(b.action)){if(typeof b.id!=='string'||! /^[a-f0-9]{16}$/.test(b.id))throw fail(400,'Некорректная заявка.');if(!bot)throw fail(503,'Сервис временно недоступен.');return response({order:orderView(await bot.customerOrderAction(u.id,b.id,b.action))})}
  if(b.action==='reorder'){
  if(typeof b.id!=='string'||! /^[a-f0-9]{16}$/.test(b.id))throw fail(400,'Некорректная заявка.');
  const o=await store.get('order/'+b.id,{type:'json'});if(!o||o.userId!==u.id)throw fail(404,'Заявка недоступна.');
