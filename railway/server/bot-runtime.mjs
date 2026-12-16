@@ -1,3 +1,4 @@
+import {createMiniProfile} from './mini-profile.mjs';
 import {createMiniCheckout} from './mini-checkout.mjs';
 import {timingSafeEqual,randomBytes} from 'node:crypto';
 import {createBot} from './bot-core.mjs';
@@ -51,3 +52,5 @@ export async function botDraft(req,{ip}={}){
 const miniRates=new Map();let miniMinute=-1,miniGlobal=0;
 function allowMini(user,ip){const minute=Math.floor(Date.now()/60000);if(minute!==miniMinute){miniRates.clear();miniGlobal=0;miniMinute=minute}const k='u:'+user,ik='i:'+(ip||'unknown'),n=miniRates.get(k)||0,m=miniRates.get(ik)||0;if(n>=20||m>=50||miniGlobal>=200)return false;miniRates.set(k,n+1);miniRates.set(ik,m+1);miniGlobal++;return true}
 export const miniCheckout=createMiniCheckout({token,site:base,catalog,bot,ready:async()=>active&&!!(await store.get('owner',{type:'json'})),allow:allowMini});
+
+export const miniProfile=createMiniProfile({store,token,site:base,catalog,allow:allowMini});

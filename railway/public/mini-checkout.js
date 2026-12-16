@@ -28,6 +28,6 @@ next.onclick=()=>phase==='form'?showReview():submit();$('checkoutConsent').oncha
 function back(){if(busy||processingPhotos)return;clearTimeout(receiptTimer);if(phase==='review'){phaseTo('form');return}d.close();syncBack()}
 window.checkoutBack=back;$('checkoutBack').onclick=back;d.addEventListener('cancel',e=>{e.preventDefault();back()});
 fallbackBtn.onclick=()=>{if(request&&pending())return;d.close();fallback.call($('checkout'))};
-$('receiptHistory').onclick=()=>openTelegram(bot+'?start=orders');$('receiptHome').onclick=()=>{clearTimeout(receiptTimer);d.close();setScreen('home',true);syncBack()};
-$('checkout').onclick=()=>{if(!tg?.initData)return fallback.call($('checkout'));open()};
+$('receiptHistory').onclick=()=>{d.close();setScreen('profile',true);syncBack()};$('receiptHome').onclick=()=>{clearTimeout(receiptTimer);d.close();setScreen('home',true);syncBack()};
+$('checkout').onclick=async()=>{if(!tg?.initData)return fallback.call($('checkout'));if(window.profileFlush&&!await window.profileFlush()){toast('Сначала завершите синхронизацию в профиле');setScreen('profile',true);return}open()};
 })();

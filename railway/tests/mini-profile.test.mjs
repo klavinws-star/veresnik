@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {createHmac} from 'node:crypto';
+import {createMiniProfile} from '../server/mini-profile.mjs';
+import {createBot} from '../server/bot-core.mjs';
+const token='123456:fixture-only-not-a-real-secret',site='https://example.test',now=Date.now(),sign=(id,at=Math.floor(now/1000))=>{const p=new URLSearchParams({auth_date:String(at),user:JSON.stringify({id,first_name:'Test'})});p.set('hash',createHmac('sha256',createHmac('sha256','WebAppData').update(token).digest()).update([...p].sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>k+'='+v).join('\n')).digest('hex'));return p.toString()};
+let version=0;const rows=new Map(),store={async get(k){return structuredClone(rows.get(k)?.data??null)},async getWithMetadata(k){return structuredClone(rows.get(k)||null)},async setJSON(k,v,o={}){if(o.onlyIfNew&&rows.has(k)||o.onlyIfMatch&&rows.get(k)?.etag!==o.onlyIfMatch)return {modified:false};rows.set(k,{data:structuredClone(v),etag:String(++version)});return {modified:true}}};
+const products=[{id:'squirrel',title:'Белка',price:1700},{id:'rabbit',title:'Заяц',price:2000},{id:'hidden',hidden:true,title:'Hidden',price:1}],catalog=async()=>products;
+const api=createMiniProfile({store,token,site,catalog,allow:()=>true,clock:()=>now});
+async function call(action,b={},id=200,initData=sign(id),origin=site){const r=await api(new Request(site+'/api/telegram/profile',{method:'POST',headers:{origin},body:JSON.stringify({action,initData,...b})}));return {status:r.status,data:await r.json()}}
+assert.equal((await call('load',{},200,'invalid')).status,401);
+assert.equal((await call('load',{},200,sign(200,Math.floor(now/1000)-3601))).status,401);
+assert.equal((await call('load',{},200,sign(200),'https://other.test')).status,403);
+const initial=(await call('load')).data.state;assert.equal(initial.version,0);
+const a={favorites:['squirrel'],items:[{id:'rabbit',qty:2}]},b={favorites:['rabbit'],items:[{id:'squirrel',qty:1}]};
+const writes=await Promise.all([call('save',{version:0,state:a}),call('save',{version:0,state:b})]);assert.deepEqual(writes.map(x=>x.status).sort(),[200,409]);
+let state=(await call('load')).data.state;assert.equal(state.version,1);assert.deepEqual((await call('load',{},300)).data.state,initial);
+assert.equal((await call('save',{version:0,state:a})).status,409);
+assert.equal((await call('save',{version:1,state:{favorites:[],items:[{id:'rabbit',qty:100}]}})).status,400);
+assert.equal((await call('save',{version:1,state:{favorites:[],items:[{id:'rabbit',qty:1},{id:'rabbit',qty:1}]}})).status,400);
+const saved=await call('save',{version:1,state:{favorites:['hidden','rabbit'],items:[{id:'hidden',qty:1},{id:'rabbit',qty:2}]}});assert.equal(saved.status,200);assert.deepEqual(saved.data.state.favorites,['rabbit']);assert.equal(saved.data.state.items.length,1);
+const oid='a'.repeat(16),other='b'.repeat(16),order={id:oid,userId:'200',type:'product',status:'working',items:[{id:'squirrel',title:'Белка',qty:2,price:'1 600 ₽'},{id:'hidden',title:'Скрыто',qty:1,price:'1 ₽'}],contact:'private',miniPhotos:['private-photo'],note:'Тест',created:'2026-12-16'};
+await store.setJSON('order/'+oid,order);await store.setJSON('order/'+other,{...order,id:other,userId:'300'});await store.setJSON('user/200',{orders:[oid,other],step:'menu',lastUpdate:-1});await store.setJSON('mini-user-orders/200',[oid]);
+const history=(await call('orders')).data;assert.equal(history.orders.length,1);assert.equal(history.orders[0].id,oid);assert(!JSON.stringify(history).includes('private'));assert.equal(history.orders[0].photos,1);
+const repeat=await call('reorder',{id:oid});assert.equal(repeat.data.removed,1);assert.equal(repeat.data.quote.total,'3 400 ₽');assert.equal((await call('reorder',{id:other})).status,404);
+const sent=[];const bot=createBot({store,catalog,ownerCode:'fixture',site,telegram:async(method,args)=>{sent.push({method,...args});return {message_id:sent.length}}});
+await bot.handle({update_id:1,message:{from:{id:200,first_name:'Test'},chat:{id:200,type:'private'},text:'/start ask_'+oid}});assert.equal((await store.get('user/200')).draft.relatedOrder,oid);
+await bot.handle({update_id:2,message:{from:{id:300,first_name:'Test'},chat:{id:300,type:'private'},text:'/start ask_'+oid}});assert.equal(sent.at(-1).text,'Заявка недоступна.');
+console.log('PASS: signature, origin, expiry, account isolation, CAS concurrency, validation, hidden products, private order history, current-price reorder, contextual question ownership');
