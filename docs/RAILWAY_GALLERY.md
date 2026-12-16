@@ -1,21 +1,13 @@
-﻿# Вересник — актуальный интерфейс
+# Галерея Вересника
 
-16 декабря 2026. Снимки опубликованного сайта Railway в Chrome: 1600 × 1000 и мобильный экран 393 × 852.
+Реальные снимки опубликованного сайта от 16 декабря 2026. Полные области просмотра браузера, без коллажей, увеличенных фрагментов и макетов. Главная, каталог, карточка и мобильные экраны представлены в [README проекта](../README.md).
 
-## Главная и каталог
+## Сравнение до и после обработки
 
-![Главная](screenshots/railway-20261216/desktop-home.jpg)
+![Интерактивное сравнение](screenshots/railway-20261216/desktop-comparison.jpg)
 
-![Каталог](screenshots/railway-20261216/desktop-catalog.jpg)
+## Мастерская
 
-## Сравнение и мастерская
+![Видео мастерской](screenshots/railway-20261216/desktop-workshop.jpg)
 
-![Сравнение](screenshots/railway-20261216/desktop-comparison.jpg)
-
-![Мастерская](screenshots/railway-20261216/desktop-workshop.jpg)
-
-## Мобильная версия
-
-<p align="center"><img src="screenshots/railway-20261216/mobile-home.jpg" width="290" alt="Главная"> &nbsp; <img src="screenshots/railway-20261216/mobile-catalog.jpg" width="290" alt="Каталог"></p>
-
-[Открыть сайт](https://veresnik-production.up.railway.app/) · [Исходники и публикация](../railway/README.md)
+[Открыть сайт](https://veresnik-production.up.railway.app/) · [Вернуться к проекту](../README.md)
