@@ -3,12 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pipeline} from 'node:stream/promises';
 import {base} from './store.mjs';
+import {botWebhook,botDraft,startBot} from './server/bot-runtime.mjs';
 import auth from './netlify/functions/auth.mjs';
 import catalog from './netlify/functions/catalog.mjs';
 import settings from './netlify/functions/settings.mjs';
 import upload from './netlify/functions/upload.mjs';
 import media from './netlify/functions/media.mjs';
-const routes=new Map([['/api/auth',auth],['/api/catalog',catalog],['/api/settings',settings],['/api/upload',upload]]);
+const routes=new Map([['/api/auth',auth],['/api/catalog',catalog],['/api/settings',settings],['/api/upload',upload],['/api/telegram/webhook',botWebhook],['/api/telegram/draft',botDraft]]);
 const types={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',txt:'text/plain; charset=utf-8',svg:'image/svg+xml',jpg:'image/jpeg',png:'image/png',webp:'image/webp',ttf:'font/ttf',mp4:'video/mp4',webm:'video/webm'};
 const root=path.resolve('public');
 const server=http.createServer(async(req,res)=>{
@@ -59,4 +60,4 @@ const server=http.createServer(async(req,res)=>{
   await pipeline(fs.createReadStream(f,{start,end}),res);
  }catch(e){if(!res.headersSent)stop(500);else res.end();if(!['ERR_STREAM_PREMATURE_CLOSE','ECONNRESET'].includes(e.code))console.error('request',e.name,e.code)}
 });
-server.listen(Number(process.env.PORT||8080),'0.0.0.0',()=>console.log('Veresnik online'));
+server.listen(Number(process.env.PORT||8080),'0.0.0.0',()=>{console.log('Veresnik online');startBot()});
