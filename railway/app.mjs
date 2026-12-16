@@ -21,6 +21,7 @@ const server=http.createServer(async(req,res)=>{
   const url=new URL(req.url,base);
   if(url.origin!==base)return stop(400);
   let p=decodeURIComponent(url.pathname);
+  if(p==='/mini-shop.html'){res.removeHeader('X-Frame-Options');res.setHeader('Content-Security-Policy', 'frame-ancestors https://web.telegram.org https://*.telegram.org; object-src '+String.fromCharCode(39)+'none'+String.fromCharCode(39));}
   if(p==='/healthz')return stop(200);
   const fn=routes.get(p)||(p.startsWith('/media/')?media:null);
   if(fn){

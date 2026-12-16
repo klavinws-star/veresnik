@@ -26,7 +26,7 @@ export async function startBot(){
   await telegram('setMyDescription',{description:'Мастерская «Вересник». Выберите изделие из можжевельника или оформите индивидуальную заявку мастеру.'});
   await telegram('setMyShortDescription',{short_description:'Изделия из можжевельника · каталог и заявки мастеру'});
   await telegram('setWebhook',{url:base+'/api/telegram/webhook',secret_token:secret,max_connections:1,allowed_updates:['message','callback_query']});
-  active=true;console.log('Telegram webhook configured for @'+me.username);
+  active=true;console.log('Telegram webhook configured for @'+me.username);try{await telegram('setChatMenuButton',{menu_button:{type:'web_app',text:'Магазин',web_app:{url:base+'/mini-shop.html'}}});console.log('Telegram mini shop menu enabled')}catch{console.error('Telegram mini shop menu setup failed')}
   const tick=()=>bot.retry().catch(()=>console.error('bot retry failed'));setInterval(tick,60000).unref();tick();
  }catch{console.error('Telegram bot activation failed')}
 }
