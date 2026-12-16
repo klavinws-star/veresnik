@@ -2,11 +2,21 @@
 
 [![Вересник — анимированная презентация мастерской](docs/showcase/cover.svg)](https://klavinws-star.github.io/klavinws-star/veresnik/)
 
-<a href="https://veresnik.netlify.app/"><img src="docs/showcase/action-site.svg" width="230" alt="Открыть сайт"></a> &nbsp; <a href="https://klavinws-star.github.io/klavinws-star/veresnik/"><img src="docs/showcase/action-demo.svg" width="230" alt="Презентация"></a> &nbsp; <a href="docs/ARCHITECTURE.md"><img src="docs/showcase/action-code.svg" width="230" alt="Архитектура"></a>
+<a href="https://veresnik-production.up.railway.app/"><img src="docs/showcase/action-site.svg" width="230" alt="Открыть сайт"></a> &nbsp; <a href="https://klavinws-star.github.io/klavinws-star/veresnik/"><img src="docs/showcase/action-demo.svg" width="230" alt="Презентация"></a> &nbsp; <a href="docs/ARCHITECTURE.md"><img src="docs/showcase/action-code.svg" width="230" alt="Архитектура"></a>
 
 <sub>РЕАЛЬНЫЙ ПРОЕКТ · МАСТЕРСКАЯ ИЗДЕЛИЙ ИЗ МОЖЖЕВЕЛЬНИКА · 2026</sub>
 
 </div>
+## Актуальная версия · 16 декабря 2026
+
+[Открыть сайт](https://veresnik-production.up.railway.app/) · [Исходники Railway и инструкция публикации](railway/README.md) · [Все новые скриншоты](docs/RAILWAY_GALLERY.md)
+
+[![Актуальный сайт — главная](docs/screenshots/railway-20261216/desktop-home.jpg)](https://veresnik-production.up.railway.app/)
+
+<p align="center"><img src="docs/screenshots/railway-20261216/mobile-home.jpg" width="220" alt="Мобильная главная"> &nbsp; <img src="docs/screenshots/railway-20261216/mobile-catalog.jpg" width="220" alt="Мобильный каталог"></p>
+
+Ниже — оригинальный кейс и документация предыдущей статической версии. Актуальная сборка находится в `railway/`.
+
 
 # Вересник. От дерева к цифровой витрине.
 
@@ -143,6 +153,6 @@ npm run test:browser
 
 **ВЕРЕСНИК · МАСТЕРСКАЯ МОЖЖЕВЕЛЬНИКА**
 
-[Работающий сайт](https://veresnik.netlify.app/) · [Презентация](https://klavinws-star.github.io/klavinws-star/veresnik/) · [Портфолио разработчика](https://vladpanteleev.ru/)
+[Работающий сайт](https://veresnik-production.up.railway.app/) · [Презентация](https://klavinws-star.github.io/klavinws-star/veresnik/) · [Портфолио разработчика](https://vladpanteleev.ru/)
 
 </div>
