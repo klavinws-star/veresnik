@@ -51,3 +51,15 @@ const concurrent='b'.repeat(32);const two=await Promise.all([call('submit',{...b
 assert(two.every(x=>x.status===200));assert.equal(two[0].data.order.id,two[1].data.order.id);
 assert.equal((await store.get('order-index')).length,2);
 console.log('PASS: signed Telegram identity, stale/forged/cross-origin rejection, quote, invalid items/photos/consent, price changes, owner delivery retry with photo, user privacy, idempotency and concurrent requests, shared order history');
+
+// Release acceptance: one real server-side order across checkout, workshop and buyer profile.
+const {createMiniWorkshop}=await import('../server/mini-workshop.mjs');
+const {createMiniProfile}=await import('../server/mini-profile.mjs');
+const workshop=createMiniWorkshop({store,token,site,bot,allow:()=>true,clock:()=>now,downloadPhoto:async()=>null});
+const profile=createMiniProfile({store,token,site,catalog:config.catalog,allow:()=>true,clock:()=>now});
+async function route(handler,action,args={},uid=100){const r=await handler(new Request(site+'/api/test',{method:'POST',headers:{origin:site},body:JSON.stringify({action,initData:sign(uid),...args})}));assert.equal(r.status,200);return r.json()}
+const detail=(await route(workshop,'detail',{id})).order;assert.equal(detail.photos,1);assert.equal(detail.items[0].qty,2);
+for(const [i,status] of ['accepted','agreed','working','ready','done'].entries()){const updated=(await route(workshop,'change',{id,version:i,patch:{status,...i===0?{agreedPrice:3400,dueDate:'2027-01-10',masterNote:'internal fixture'}:{}}})).order;assert.equal(updated.status,status)}
+const history=(await route(profile,'orders',{},200)).orders;const finished=history.find(o=>o.id===id);assert.equal(finished.status,'done');assert.equal(finished.agreedPrice,3400);assert(!JSON.stringify(history).includes('internal fixture'));
+products[0].price=1800;const reorder=await route(profile,'reorder',{id},200);assert.equal(reorder.quote.total,'3 600 ₽');assert.equal(finished.total,'3 200 ₽');
+console.log('PASS: integrated checkout → owner notification → workshop workflow → customer history → reorder at current price (isolated store, simulated Telegram transport)');

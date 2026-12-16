@@ -29,3 +29,9 @@ const first=await publish(store,seed,[{...item,price:200}],seed.revision);assert
 assert.equal((await publish(store,seed,[item],seed.revision)).conflict,true);
 const second=await publish(store,seed,[{...item,hidden:true}],first.catalog.revision);assert.equal(second.catalog.products[0].hidden,true);assert.equal(records.get('history/'+first.catalog.revision).data.products[0].price,200);
 console.log('PASS: Telegram owner, revocation, signature, expiry, origin, legacy password session, no unauthorized fallback, shared catalog publication and revision history');
+
+const backup=records.get('history/seed-revision').data;
+const restored=await publish(store,seed,backup.products,second.catalog.revision);
+assert.equal(restored.catalog.products[0].price,100);assert.equal(restored.catalog.products[0].hidden,false);
+assert.equal(records.get('history/'+second.catalog.revision).data.products[0].hidden,true);
+console.log('PASS: restore previous catalog snapshot as a new revision, preserving intervening history (isolated store)');

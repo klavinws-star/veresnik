@@ -7,9 +7,9 @@ const client=new S3Client({endpoint:c.endpoint,region:c.region,credentials:{acce
 const cache=new Map();
 export function getStore({name}){
  const ref=k=>({Bucket:c.bucketName,Key:name+'/'+k});
- const read=async(k,{type}={})=>{
+ const read=async(k,{type,fresh=false}={})=>{
   const key=name+'/'+k,hit=cache.get(key);
-  if(hit&&hit.until>Date.now())return hit.value;
+  if(!fresh&&hit&&hit.until>Date.now())return hit.value;
   try{
    const data=await client.send(new GetObjectCommand(ref(k)),{abortSignal:AbortSignal.timeout(15000)});
    const buf=await data.Body.transformToByteArray();
@@ -33,5 +33,5 @@ export function getStore({name}){
   }catch(e){if([409,412].includes(e.$metadata?.httpStatusCode))return {modified:false};throw e}
   finally{cache.delete(key)}
  };
- return {getWithMetadata:read,get:async(...a)=>(await read(...a))?.data??null,set:put,setJSON:(k,v,o)=>put(k,JSON.stringify(v),o)}
+ return {getWithMetadata:(k,o={})=>read(k,{...o,fresh:true}),get:async(...a)=>(await read(...a))?.data??null,set:put,setJSON:(k,v,o)=>put(k,JSON.stringify(v),o)}
 }
