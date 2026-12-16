@@ -32,3 +32,17 @@ await click(200,'question');await say(200,'Когда готово?');await clic
 console.log('PASS: pairing, hidden items, quantity validation, order, photo, duplicate, owner authorization, status, restart retry, cancellation');
 
 const draftCode='0123456789abcdef0123456789abcdef';await store.setJSON('draft/'+draftCode,{items:[{id:'rabbit',qty:3}],expires:Date.now()+10000});await say(200,'/start order_'+draftCode);assert.equal((await store.get('user/200')).draft.items[0].qty,3);await say(300,'/start order_'+draftCode);assert.equal((await store.get('user/300')).draft,null);await say(200,'Без изменений');await say(200,'Томск');await say(200,'Telegram');await click(200,'confirm:'+draftCode.slice(0,16));await say(200,'/start order_'+draftCode);assert.equal((await store.get('user/200')).draft,null);assert.equal((await store.get('order/'+draftCode.slice(0,16))).items[0].qty,3);console.log('PASS: website draft claim, ownership and repeat start');
+
+await click(100,'admin:orders');assert(sent.at(-1).reply_markup.inline_keyboard.some(r=>r[0].callback_data.startsWith('admin:view:')));
+await click(300,'admin:transfer:confirm');assert.equal((await store.get('owner')).transfer,undefined);
+await click(100,'admin:transfer:confirm');
+let transfer=sent.at(-1).text.match(/transfer_([a-f0-9]{48})/)[1];
+await click(100,'admin:transfer:cancel');await say(300,'/start transfer_'+transfer);assert(sent.at(-1).text.includes('недействительна'));
+await click(100,'admin:transfer:confirm');transfer=sent.at(-1).text.match(/transfer_([a-f0-9]{48})/)[1];
+await say(300,'/start transfer_'+transfer);assert.equal((await store.get('owner')).id,'100');
+await click(300,'claim:'+transfer);assert.equal((await store.get('owner')).id,'300');
+await click(200,'claim:'+transfer);assert.equal((await store.get('owner')).id,'300');
+await click(100,'status:'+draftCode.slice(0,16)+':accepted');assert.equal((await store.get('order/'+draftCode.slice(0,16))).status,'new');
+await click(300,'status:'+draftCode.slice(0,16)+':accepted');assert.equal((await store.get('order/'+draftCode.slice(0,16))).status,'accepted');
+await click(300,'admin:orders');assert(sent.at(-1).reply_markup.inline_keyboard.some(r=>r[0].callback_data==='admin:view:'+draftCode.slice(0,16)));
+console.log('PASS: owner dashboard, cancellable single-use transfer, revoked permissions, preserved orders');
