@@ -10,13 +10,18 @@ const enabled=/^\d{5,20}:[A-Za-z0-9_-]{30,}$/.test(token)&&/^[A-Za-z0-9_-]{32,25
 const safeEqual=(a,b)=>{const x=Buffer.from(String(a||'')),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
 async function telegram(method,args){let body,headers={};if(Buffer.isBuffer(args.photo)){body=new FormData();for(const [k,v] of Object.entries(args)){if(k==='photo')body.append(k,new Blob([v],{type:'image/jpeg'}),'sketch.jpg');else body.append(k,String(v))}}else{body=JSON.stringify(args);headers={'Content-Type':'application/json'}}const r=await fetch('https://api.telegram.org/bot'+token+'/'+method,{method:'POST',headers,body,signal:AbortSignal.timeout(10000)});const result=await r.json();if(!r.ok||!result.ok)throw Object.assign(new Error('Telegram API '+method+' failed: '+r.status),{code:/message is not modified/i.test(result.description||'')?'NOT_MODIFIED':'TELEGRAM_ERROR'});return result.result}
 const store=getStore({name:'veresnik-bot-v1'});const catalog=async()=>((await getStore({name:'veresnik-catalog-v1'}).get('current',{type:'json',fresh:true}))||seed).products;
-const bot=enabled?createBot({store,catalog,telegram,ownerCode,site:base,welcomePhoto:'/assets/bot-welcome.jpg'}):null;let active=false;
+const bot=enabled?createBot({store,catalog,telegram,ownerCode,site:base,welcomePhoto:'/assets/bot-welcome.jpg'}):null;let active=enabled && base==="https://veresnik.netlify.app";
 export async function botWebhook(req){
  if(!bot)return new Response(null,{status:404});
  if(req.method!=='POST')return new Response(null,{status:405});
  if(!safeEqual(req.headers.get('x-telegram-bot-api-secret-token'),secret))return new Response(null,{status:403});
  try{await bot.handle(await req.json());return new Response('ok',{status:200})}
- catch{console.error('bot update processing failed');return new Response(null,{status:503})}
+ catch(e){
+ const reason=/^Telegram API [a-zA-Z]+ failed: [0-9]+$/.test(e.message)?e.message:e.name;
+ if(/^Telegram API send(Message|Photo) failed: 403$/.test(reason))return new Response('ok',{status:200});
+ console.error('bot update processing failed',reason);
+ await store.setJSON('health/last-error',{reason,at:Date.now(),line:e.stack?.match(/telegram[.]mjs:([0-9]+)/)?.[1]}).catch(()=>{});
+ return new Response(null,{status:503})}
 }
 let starting=false,retryTimer,deliveryTimer;
 export async function startBot(){
@@ -65,3 +70,5 @@ async function downloadPhoto(fileId){
  return Buffer.concat(chunks)
 }
 export const miniWorkshop=createMiniWorkshop({store,token,site:base,bot,allow:allowMini,downloadPhoto});
+
+export async function retryDelivery(){if(active && bot) await bot.retry()}

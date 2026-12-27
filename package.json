@@ -16,5 +16,9 @@
   },
   "devDependencies": {
     "playwright": "1.65.1"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.15",
+    "jpeg-js": "0.4.4"
   }
 }

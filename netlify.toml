@@ -1,0 +1,6 @@
+[build]
+command="node build-netlify.mjs"
+publish="build-veresnik/public"
+[functions]
+directory="build-veresnik/netlify/functions"
+node_bundler="esbuild"

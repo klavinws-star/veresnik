@@ -2,9 +2,9 @@
 
 **Цифровая витрина авторской мастерской изделий из можжевельника — сайт, Telegram-магазин и кабинет мастера.**
 
-[Открыть сайт ↗](https://veresnik-production.up.railway.app/) · [Магазин в Telegram ↗](https://t.me/VeresnikShopBot) · [Обновление 1.0](docs/RELEASE_1.md) · [Галерея сайта](docs/RAILWAY_GALLERY.md)
+[Открыть сайт ↗](https://veresnik.netlify.app/) · [Магазин в Telegram ↗](https://t.me/VeresnikShopBot) · [Обновление 1.0](docs/RELEASE_1.md) · [Галерея сайта](docs/RAILWAY_GALLERY.md)
 
-[![Вересник — актуальная главная страница](docs/screenshots/release-1/web-home.jpg)](https://veresnik-production.up.railway.app/)
+[![Вересник — актуальная главная страница](docs/screenshots/release-1/web-home.jpg)](https://veresnik.netlify.app/)
 
 Сайт мастерской Ильдара Усманова знакомит с настоящими изделиями, их фактурой и процессом изготовления. Глубокий хвойный зелёный, тёплая древесина и спокойные золотистые акценты объединяют все интерфейсы.
 
@@ -45,7 +45,7 @@
 | Интерфейсы | HTML, CSS, Vanilla JavaScript, Telegram Mini Apps |
 | Сервер | Node.js 24, HTTP API, Telegram Bot API |
 | Данные | S3-совместимое объектное хранилище, версионная запись |
-| Публикация | Docker, Railway |
+| Публикация | Netlify Functions / Docker, Railway |
 | Проверки | Node.js tests, Playwright |
 
 Актуальная сборка находится в [railway/](railway/). [Инструкция по публикации](railway/README.md). Прежняя статическая версия сохранена в корне. Секреты не входят в репозиторий.
