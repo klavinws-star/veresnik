@@ -1,3 +1,4 @@
+import {isShopOrigin} from './shop-origin.mjs';
 import {createMiniWorkshop} from './mini-workshop.mjs';
 import {createMiniProfile} from './mini-profile.mjs';
 import {createMiniCheckout} from './mini-checkout.mjs';
@@ -44,7 +45,7 @@ export async function botDraft(req,{ip}={}){
  if(req.method==='GET')return Response.json({ready},{headers:{'Cache-Control':'no-store'}});
  if(req.method!=='POST')return new Response(null,{status:405});
  if(!ready)return Response.json({error:'Бот пока не подключён'},{status:503});
- if(req.headers.get('origin')!==base)return new Response(null,{status:403});
+ if(!isShopOrigin(req,base))return new Response(null,{status:403});
  if(!allow(ip||'unknown'))return new Response(null,{status:429});
  try{
  const raw=await req.text();if(raw.length>4096)return new Response(null,{status:413});

@@ -1,3 +1,4 @@
+import {isShopOrigin} from './shop-origin.mjs';
 import {createHmac,createHash,timingSafeEqual} from 'node:crypto';
 import jpeg from 'jpeg-js';
 import rules from '../public/catalog-search.js';
@@ -39,7 +40,7 @@ export function createMiniCheckout({token,site,catalog,bot,ready,allow,clock=()=
  const response=(obj,status=200)=>Response.json(obj,{status,headers:{'Cache-Control':'no-store'}});
  return async(req,{ip}={})=>{
   if(req.method!=='POST')return response({error:'Метод недоступен.'},405);
-  if(req.headers.get('origin')!==site)return response({error:'Недопустимый источник.'},403);
+  if(!isShopOrigin(req,site))return response({error:'Недопустимый источник.'},403);
   try{
    const raw=await req.text();if(raw.length>1950000)throw fail(413,'Слишком большой объём фотографий.');
    let body;try{body=JSON.parse(raw)}catch{throw fail(400,'Некорректные данные.')}

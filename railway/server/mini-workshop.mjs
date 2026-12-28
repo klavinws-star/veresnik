@@ -1,3 +1,4 @@
+import {isShopOrigin} from './shop-origin.mjs';
 import {verifyInitData} from './mini-checkout.mjs';
 import {statuses,transitions,orderId,checkedText,fail} from './workshop-rules.mjs';
 const summary=o=>({id:o.id,userId:o.userId,name:o.name,username:o.username,contact:o.contact,city:o.city,type:o.type,status:o.status,created:o.created,updated:o.updated,total:o.total,agreedPrice:o.agreedPrice??null,dueDate:o.dueDate||'',items:(o.items||[]).map(({id,title,qty,price,subtotal})=>({id,title,qty,price,subtotal})),delivered:!!o.delivered,removed:!!o.masterArchived});
@@ -8,7 +9,7 @@ export function createMiniWorkshop({store,token,site,bot,allow,downloadPhoto,clo
  const get=k=>store.get(k,{type:'json'});
  return async(req,{ip}={})=>{
  if(req.method!=='POST')return response({error:'Метод недоступен.'},405);
- if(req.headers.get('origin')!==site)return response({error:'Недопустимый источник.'},403);
+ if(!isShopOrigin(req,site))return response({error:'Недопустимый источник.'},403);
  try{
  const raw=await req.text();if(raw.length>24000)throw fail(413,'Слишком большой запрос.');let b;try{b=JSON.parse(raw)}catch{throw fail(400,'Некорректный запрос.')}
  const u=verifyInitData(b?.initData,token,clock());

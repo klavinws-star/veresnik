@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {isShopOrigin} from '../build-veresnik/server/shop-origin.mjs';
+const main='https://veresnik.netlify.app';
+const site=process.env.VERESNIK_PUBLIC_ORIGIN || main;
+const accepts=(target, origin)=>isShopOrigin(new Request(target+'/api/telegram/draft', {headers:origin?{origin}:{}}),main);
+assert.ok(accepts(site,site));
+assert.ok(accepts(main,main));
+assert.equal(accepts(site, 'https://other.invalid'),false);
+assert.equal(accepts(site, site+'.invalid'),false);
+assert.equal(accepts(site, null),false);
+assert.equal(accepts('https://other.invalid','https://other.invalid'),false);
+if(site!==main)assert.equal(accepts(main,site),false);
+const html=readFileSync('build-veresnik/public/index.html','utf8');
+assert.ok(html.includes('rel="canonical" href="'+site+'/"'));
+assert.ok(html.includes('property="og:url" content="'+site+'/"'));
+console.log('PASS: origin checks, canonical and og:url for '+site);

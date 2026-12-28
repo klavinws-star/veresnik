@@ -1,3 +1,4 @@
+import {isShopOrigin} from './shop-origin.mjs';
 import {verifyInitData,makeQuote} from './mini-checkout.mjs';
 const fail=(status,message)=>Object.assign(Error(message),{status});
 const empty=()=>({version:0,favorites:[],items:[]});
@@ -16,7 +17,7 @@ export function createMiniProfile({store,token,site,catalog,allow,bot,clock=()=>
  const response=(obj,status=200)=>Response.json(obj,{status,headers:{'Cache-Control':'no-store'}});
  return async(req,{ip}={})=>{
  if(req.method!=='POST')return response({error:'Метод недоступен.'},405);
- if(req.headers.get('origin')!==site)return response({error:'Недопустимый источник.'},403);
+ if(!isShopOrigin(req,site))return response({error:'Недопустимый источник.'},403);
  try{
  const raw=await req.text();if(raw.length>24000)throw fail(413,'Слишком большой запрос.');let b;try{b=JSON.parse(raw)}catch{throw fail(400,'Некорректный запрос.')}
  const u=verifyInitData(b?.initData,token,clock());if(!allow(u.id,ip))throw fail(429,'Слишком много запросов. Повторите позже.');
