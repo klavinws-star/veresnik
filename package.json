@@ -15,7 +15,8 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "playwright": "1.65.1"
+    "playwright": "1.65.1",
+    "sharp": "0.35.6"
   },
   "dependencies": {
     "@netlify/blobs": "11.1.15",

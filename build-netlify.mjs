@@ -1,3 +1,4 @@
+import {buildPreviews} from './scripts/build-previews.mjs';
 import fs from 'node:fs';
 import {masterPage} from './railway/server/master-page.mjs';
 const dir='build-veresnik';
@@ -10,6 +11,7 @@ for(const path of ['public','netlify','server'])fs.cpSync('railway/'+path,dir+'/
 fs.copyFileSync('netlify-store.mjs',dir+'/store.mjs');
 fs.copyFileSync('railway/catalog-sizes.js',dir+'/catalog-sizes.js');
 fs.writeFileSync(dir + '/server/shop-domain.mjs', 'export const storefront = ' + JSON.stringify(storefront) + ';\n');
+await buildPreviews(dir+'/public');
 const file=dir+'/public/index.html';
 const html=fs.readFileSync(file,'utf8').replaceAll('https://veresnik-production.up.railway.app',storefront);
 fs.writeFileSync(file,html);

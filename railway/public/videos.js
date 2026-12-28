@@ -6,7 +6,7 @@ renderPhoto=function(){
  const media=productMedia(currentProduct);photoIndex=Math.min(photoIndex,media.length-1);const item=media[photoIndex];productVideo.pause();productVideo.removeAttribute('src');productVideo.load();const isVideo=item.type==='video';productVideo.hidden=!isVideo;$('#productPhoto').hidden=isVideo;
  if(isVideo){productVideo.src=mediaSrc(item.src);productVideo.poster=mediaSrc(item.poster||currentProduct.photo);productVideo.setAttribute('aria-label',item.title||currentProduct.title);}else{$('#productPhoto').src=mediaSrc(item.src);$('#productPhoto').alt=item.title;}
  $('#photoCaption').textContent=isVideo?(item.title||'Видео изделия'):(currentProduct.photoCaptions?.[photoIndex]||'');$('#photoCount').textContent=`${photoIndex+1} / ${media.length}`;$('#prevPhoto').disabled=media.length<2;$('#nextPhoto').disabled=media.length<2;
- $('#thumbnails').innerHTML=media.map((m,i)=>`<button data-photo="${i}" aria-label="${escapeHTML(m.type==='video'?'Видео: '+m.title:'Фото '+(i+1))}" aria-current="${i===photoIndex}"><img src="${mediaSrc(m.type==='video'?(m.poster||currentProduct.photo):m.src)}" alt="">${m.type==='video'?'<span class="thumb-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7Z" fill="currentColor"/></svg></span>':''}</button>`).join('');
+ $('#thumbnails').innerHTML=media.map((m,i)=>`<button data-photo="${i}" aria-label="${escapeHTML(m.type==='video'?'Видео: '+m.title:'Фото '+(i+1))}" aria-current="${i===photoIndex}"><img src="${previewSrc(m.type==='video'?(m.poster||currentProduct.photo):m.src)}" alt="">${m.type==='video'?'<span class="thumb-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7Z" fill="currentColor"/></svg></span>':''}</button>`).join('');
 };
 $('#productDialog').addEventListener('close',()=>{productVideo.pause();productVideo.removeAttribute('src');productVideo.load();});
 const filmDialog=document.createElement('dialog');filmDialog.id='filmDialog';filmDialog.className='film-dialog';filmDialog.setAttribute('aria-labelledby','filmTitle');filmDialog.innerHTML='<button class="film-close" type="button" aria-label="Закрыть видео">×</button><div class="film-view"><video id="workshopPlayer" controls playsinline preload="none"></video></div><div class="film-info"><p class="eyebrow">ИЗ МАСТЕРСКОЙ</p><h2 id="filmTitle"></h2><p id="filmDescription"></p><div id="filmProducts"></div><p class="film-help">Каждую работу можно добавить в подборку отдельно.</p></div>';document.body.append(filmDialog);
@@ -19,7 +19,7 @@ function renderWorkshop(){
  $('#workshopFilms').innerHTML=workshopClips.map((v,i)=>`
  <article class="short-film">
   <button type="button" class="clip" data-film="${i}" aria-label="Смотреть видео «${escapeHTML(v.title)}»">
-   <img src="${mediaSrc(covers.get(v.src)||v.poster)}" alt="" loading="lazy" decoding="async">
+   <img src="${previewSrc(covers.get(v.src)||v.poster)}" alt="" loading="lazy" decoding="async">
    <span class="clip-start" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg></span>
    <span class="clip-time">${durationLabel(v.duration)}</span>
   </button>
