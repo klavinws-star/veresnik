@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {masterPage} from './railway/server/master-page.mjs';
 const dir='build-veresnik';
-const storefront = process.env.VERESNIK_PUBLIC_ORIGIN || 'https://veresnik.netlify.app';
+const storefront = process.env.VERESNIK_PUBLIC_ORIGIN || 'https://xn--b1agamkqtj.xn--p1ai';
 const url = new URL(storefront);
 if (url.protocol !== 'https:' || url.origin !== storefront || url.port || !/^[a-z0-9.-]+$/.test(url.hostname)) {
   throw new Error('VERESNIK_PUBLIC_ORIGIN must be an HTTPS origin without a trailing slash');

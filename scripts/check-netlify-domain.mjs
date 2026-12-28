@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {isShopOrigin} from '../build-veresnik/server/shop-origin.mjs';
 const main='https://veresnik.netlify.app';
-const site=process.env.VERESNIK_PUBLIC_ORIGIN || main;
+const site=process.env.VERESNIK_PUBLIC_ORIGIN || 'https://xn--b1agamkqtj.xn--p1ai';
 const accepts=(target, origin)=>isShopOrigin(new Request(target+'/api/telegram/draft', {headers:origin?{origin}:{}}),main);
 assert.ok(accepts(site,site));
 assert.ok(accepts(main,main));
