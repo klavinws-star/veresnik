@@ -4,4 +4,4 @@
 
 <p align="center"><img src="screenshots/mini-shop-v2/home.jpg" width="280" alt="Каталог"> &nbsp; <img src="screenshots/mini-shop-v2/detail.jpg" width="280" alt="Карточка изделия"> &nbsp; <img src="screenshots/mini-shop-v2/bag.jpg" width="280" alt="Подборка"></p>
 
-[Открыть мини-магазин](https://veresnik-production.up.railway.app/mini-shop.html)
+[Открыть мини-магазин](https://xn--b1agamkqtj.xn--p1ai/mini-shop.html)

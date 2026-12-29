@@ -9,7 +9,7 @@ async function start(){
  message.textContent='Проверяем доступ мастера…';
  const state=await CatalogCloud.request('/api/auth');
  if(!state.authenticated)throw Error('Редактор доступен только действующему мастеру.');
- message.textContent='Загружаем общий каталог…'; const title=document.getElementById('editorTitle'),note=document.querySelector('#workshopEditor .editor-note');if(title)title.textContent='Ассортимент';if(note)note.textContent='Выберите изделие, измените данные и сохраните. Обновление появится в магазине, боте и на сайте.';
+ message.textContent='Загружаем общий каталог…';
  await window.openVeresnikEditor();
  if(!document.getElementById('workshopEditor')?.open)throw Error('Не удалось открыть редактор. Попробуйте ещё раз.');
  message.textContent='Редактор закрыт. Можно открыть его снова.';

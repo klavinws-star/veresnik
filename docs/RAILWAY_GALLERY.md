@@ -10,4 +10,4 @@
 
 ![Видео мастерской](screenshots/railway-20261216/desktop-workshop.jpg)
 
-[Открыть сайт](https://veresnik-production.up.railway.app/) · [Вернуться к проекту](../README.md)
+[Открыть сайт](https://xn--b1agamkqtj.xn--p1ai/) · [Вернуться к проекту](../README.md)

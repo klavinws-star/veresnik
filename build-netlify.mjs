@@ -13,8 +13,7 @@ fs.copyFileSync('railway/catalog-sizes.js',dir+'/catalog-sizes.js');
 fs.writeFileSync(dir + '/server/shop-domain.mjs', 'export const storefront = ' + JSON.stringify(storefront) + ';\n');
 await buildPreviews(dir+'/public');
 const file=dir+'/public/index.html';
-const html=fs.readFileSync(file,'utf8').replaceAll('https://veresnik-production.up.railway.app',storefront);
+const html=fs.readFileSync(file,'utf8').replaceAll('https://xn--b1agamkqtj.xn--p1ai',storefront);
 fs.writeFileSync(file,html);
 fs.writeFileSync(dir+'/public/master-catalog.html',masterPage(html));
 fs.writeFileSync(dir+'/public/robots.txt','User-agent: *\nDisallow: /api/\nDisallow: /master-catalog.html\n');
-

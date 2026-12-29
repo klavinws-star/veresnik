@@ -2,9 +2,11 @@
 
 **Цифровая витрина авторской мастерской изделий из можжевельника — сайт, Telegram-магазин и кабинет мастера.**
 
-[Открыть сайт ↗](https://veresnik.netlify.app/) · [Магазин в Telegram ↗](https://t.me/VeresnikShopBot) · [Обновление 1.0](docs/RELEASE_1.md) · [Галерея сайта](docs/RAILWAY_GALLERY.md)
+[вересник.рф ↗](https://xn--b1agamkqtj.xn--p1ai/) · [Магазин в Telegram ↗](https://t.me/VeresnikShopBot) · [Обновление 1.0](docs/RELEASE_1.md) · [Галерея сайта](docs/RAILWAY_GALLERY.md)
 
-[![Вересник — актуальная главная страница](docs/screenshots/release-1/web-home.jpg)](https://veresnik.netlify.app/)
+[![Вересник — актуальная главная страница](docs/screenshots/release-1/web-home.jpg)](https://xn--b1agamkqtj.xn--p1ai/)
+
+**Домен [вересник.рф](https://xn--b1agamkqtj.xn--p1ai/) куплен и подключён.** Витрина работает по HTTPS.
 
 Сайт мастерской Ильдара Усманова знакомит с настоящими изделиями, их фактурой и процессом изготовления. Глубокий хвойный зелёный, тёплая древесина и спокойные золотистые акценты объединяют все интерфейсы.
 

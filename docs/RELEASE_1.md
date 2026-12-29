@@ -1,6 +1,6 @@
 # Вересник 1.0 — от витрины к единой системе заказов
 
-16 декабря 2026 · [Сайт](https://veresnik-production.up.railway.app/) · [Telegram](https://t.me/VeresnikShopBot) · [Проект](../README.md)
+16 декабря 2026 · [Сайт](https://xn--b1agamkqtj.xn--p1ai/) · [Telegram](https://t.me/VeresnikShopBot) · [Проект](../README.md)
 
 ## Что изменилось
 

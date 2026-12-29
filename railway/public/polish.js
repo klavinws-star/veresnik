@@ -35,7 +35,7 @@
  loginInput.insertAdjacentHTML('afterend','<button type="button" class="password-toggle" aria-pressed="false">Показать пароль</button>');
  const toggle=$('.password-toggle');toggle.onclick=()=>{const show=loginInput.type==='password';loginInput.type=show?'text':'password';toggle.textContent=show?'Скрыть пароль':'Показать пароль';toggle.setAttribute('aria-pressed',String(show));};
  $('.editor-login').addEventListener('close',()=>{loginInput.type='password';toggle.textContent='Показать пароль';toggle.setAttribute('aria-pressed','false');});
- $('#workshopEditor').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(!$('#editorSave').disabled)$('#editorForm').requestSubmit();}});
+ $('#workshopEditor').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();window.saveWorkshopScreen?.();}});
  document.addEventListener('click',e=>{if(!e.target.closest('#mobileNav,.menu-button'))closeMenu();});
  // Keep the dock's icons consistent across iOS, Android, and desktop fonts.
  const dockIcons=['<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>','<path d="m12 2 2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8Z"/>','<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>'];

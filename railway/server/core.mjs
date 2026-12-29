@@ -25,7 +25,18 @@ export function json(data,status=200,headers={}){return new Response(JSON.string
 export function fail(message,status=400){return json({error:message},status);}
 export async function body(req,max=2000000){const bytes=await req.arrayBuffer();if(bytes.byteLength>max)throw Error('Слишком большой запрос.');return JSON.parse(Buffer.from(bytes).toString());}
 export function guard(req){if(!sameOrigin(req))return fail('Запрос с другого сайта запрещён.',403);if(!authenticated(req))return fail('Войдите в редактор ещё раз.',401);}
-export async function publish(store,seed,products,revision){
+import fields from '../public/site-fields.js';
+const limits = new Map(fields.flatMap(group=>group.fields.map(f=>[f.key,f.max])));
+export function checkTexts(input) {
+ if(!input || typeof input!=='object' || Array.isArray(input)) throw Error('Проверьте тексты сайта.');
+ const texts={};
+ for (const [key,value] of Object.entries(input)) {
+   if(!limits.has(key)||typeof value!=='string'||!value.trim()||value.length>limits.get(key)) throw Error('Проверьте название и длину текстовых полей.');
+   texts[key]=value.trim();
+ }
+ return texts;
+}
+export async function publish(store,seed,products,revision,texts){
  const current=await store.getWithMetadata('current',{type:'json'});const prev=current?.data||seed;
  if(prev.revision!==revision)return {conflict:true};
  const checked=checkCatalog(products);
@@ -42,7 +53,7 @@ export async function publish(store,seed,products,revision){
      if(!part||part.id===item.id||part.id==='any-idea'||CatalogSizes.rows(part).some(r=>r.ref))throw Error('Проверьте размеры: выберите отдельное изделие, а не вложенный набор.');
    }
  }
- const next={version:1,revision:randomUUID(),updatedAt:new Date().toISOString(),products:checked};
+ const next={version:1,revision:randomUUID(),updatedAt:new Date().toISOString(),products:checked,texts:texts===undefined?(prev.texts||{}):checkTexts(texts)};
  // Keep the previous snapshot before switching the single atomic pointer.
  await store.setJSON('history/'+prev.revision,prev,{onlyIfNew:true});
  const result=await store.setJSON('current',next,current?{onlyIfMatch:current.etag}:{onlyIfNew:true});

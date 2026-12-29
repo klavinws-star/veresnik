@@ -1,0 +1,59 @@
+/* The host badge has a 197 × 64 hit area, including its transparent margins. */
+@media(max-width:820px) {
+  body:has(#nl-badge-frame) .mobile-dock.visible {
+    display:flex!important;
+    align-items:center;
+    justify-content:space-evenly;
+    left:max(6px,env(safe-area-inset-left));
+    right:auto;
+    width:min(340px,calc(100% - 207px - env(safe-area-inset-left)));
+    height:56px;
+    bottom:max(5px,env(safe-area-inset-bottom))!important;
+    padding:3px!important;
+    gap:0;
+    border-radius:19px;
+    background:linear-gradient(140deg,#1d3b2ff7,#0d241df7);
+    box-shadow:0 6px 20px #0005,inset 0 1px #ffffff12;
+    transform:none;
+  }
+  body:has(#nl-badge-frame) .mobile-dock.visible>:is(a,button) {
+    display:flex; flex:1 1 0; min-height:46px; min-width:0; border-radius:15px;
+    gap:4px;padding:2px 0;font:600 10px/1 Manrope,Arial,sans-serif;
+    white-space:nowrap;letter-spacing:-.03em;
+  }
+  body:has(#nl-badge-frame) .mobile-dock.visible>:is(a,button):active {background:#e2c48124}
+  body:has(#nl-badge-frame) .mobile-dock .bag-count {right:-12px;top:-4px;min-width:15px;height:15px}
+  body:has(#nl-badge-frame) .mobile-dock .bag-count:empty {display:none}
+  body:has(#nl-badge-frame) .mobile-dock.visible svg{width:20px;height:20px}
+  body:has(#nl-badge-frame) .mobile-dock.visible>button {flex-grow:1.16}
+  body:has(#nl-badge-frame) .mobile-dock.visible>a:first-child {flex-grow:1.02}
+  body:has(#nl-badge-frame) .toast {bottom:calc(82px + env(safe-area-inset-bottom))!important}
+}
+@media(min-width:821px) and (max-width:860px) {
+  body:has(#nl-badge-frame) .mobile-dock.visible {left:48%}
+}
+@media(max-width:365px) {
+ body:has(#nl-badge-frame) .mobile-dock.visible {
+   width:calc(100% - 24px);left:12px;bottom:max(66px,env(safe-area-inset-bottom))!important;
+ }
+ body:has(#nl-badge-frame) .toast{bottom:134px!important}
+ body:has(#nl-badge-frame) .veres-footer{padding-bottom:144px!important}
+}
+body:has(#nl-badge-frame) .work-main {padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+body:has(#nl-badge-frame) :is(.tabbar,#bottom) {
+  padding-bottom:max(68px,env(safe-area-inset-bottom));
+}
+body:has(#nl-badge-frame):has(.tabbar) {padding-bottom:160px}
+body:has(#nl-badge-frame):has(.tabbar) #toast {bottom:155px}
+body:has(#nl-badge-frame) .master-catalog-start {padding-bottom:90px}
+
+ .mobile-dock i {font:inherit}
+ .mobile-dock .dock-short {display:none}
+ @media(min-width:366px) and (max-width:414px){
+   body:has(#nl-badge-frame) .mobile-dock .dock-short {display:inline}
+   body:has(#nl-badge-frame) .mobile-dock .dock-full {display:none}
+   body:has(#nl-badge-frame) .mobile-dock.visible>a:nth-child(2) {flex-grow:.83}
+ }
+ @media(min-width:801px) and (max-width:820px) {
+  body:has(#nl-badge-frame) .mobile-dock.visible {left:20px}
+ }
