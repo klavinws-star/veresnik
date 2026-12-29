@@ -131,9 +131,12 @@
  </div>
  <div id="preferences" class="c-scroll" hidden>
   <div class="c-settings">
-   <section id="contactSettings"><h3>Контакты мастера</h3><p>Пустые поля отключают соответствующие кнопки отправки заявки.</p>
+   <section id="contactSettings"><h3>Контакты мастера</h3><p>Добавьте ссылки на ваши страницы. Пустые поля скрывают соответствующие кнопки с сайта.</p>
    <label>Telegram<input id="editorTelegram" type="url" placeholder="https://t.me/имя"></label>
-   <label>MAX<input id="editorMax" type="url" placeholder="https://max.ru/u/…"></label>
+   <label>MAX (личные сообщения)<input id="editorMax" type="url" placeholder="https://max.ru/u/…"></label>
+   <label>Авито (профиль или магазин)<input id="editorAvito" type="url" placeholder="https://www.avito.ru/…"></label>
+   <label>MAX (сообщество)<input id="editorMaxCommunity" type="url" placeholder="https://max.ru/…"></label>
+   <p>Авито и сообщество MAX появятся на сайте после сохранения ссылок.</p>
    ${button('id="saveContactLinks" class="c-primary"','Сохранить ссылки')}<p role="status" id="contactSaveStatus"></p></section>
    <section class="c-backups"><h3>Резервная копия</h3><p>Сохраните товары и тексты одним файлом. Фотографии и видео останутся на сервере.</p>
    ${button('id="editorExport"','Скачать каталог с текстами')}<label class="c-file">Загрузить из файла<input id="editorImport" type="file" accept=".json,application/json"></label>
